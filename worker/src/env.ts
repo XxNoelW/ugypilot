@@ -5,6 +5,8 @@ export interface Env {
   EMAIL?: { send(message: EmailMessageLike): Promise<void> };
   APP_ORIGIN: string;
   DEV?: string;
+  /** "1" enables POST /api/auth/guest. Any other value leaves that route as 404. */
+  TEST_MODE?: string;
   MOCK_AI?: string;
   MOCK_EMAIL?: string;
   IP_HASH_SALT?: string;

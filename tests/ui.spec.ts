@@ -1,8 +1,49 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const pages = ["index.html", "membership.html", "signin.html", "demo.html", "privacy.html", "today-empty.html", "cases-empty.html", "vault-empty.html"];
+const pages = ["index.html", "membership.html", "demo.html", "privacy.html", "today-empty.html", "cases-empty.html", "vault-empty.html"];
+
+async function stubApi(page: Page) {
+  await page.route("https://ugypilot.knoel99-morcik.workers.dev/**", async (route) => {
+    const url = new URL(route.request().url());
+    const path = url.pathname;
+    const json = (data: unknown, status = 200) => route.fulfill({
+      status,
+      contentType: "application/json",
+      body: JSON.stringify(data),
+    });
+    const user = {
+      id: "guest-1",
+      email: "guest-abc@test.local",
+      locale: "hu",
+      created_at: "2026-12-06T00:00:00.000Z",
+      ai_disclosed_at: "2026-12-06T00:00:00.000Z",
+    };
+    if (route.request().method() === "POST" && path === "/api/auth/guest") {
+      return json({ token: "test-token-test-token-test", user, access: "full", test_mode: true });
+    }
+    if (path === "/api/me") {
+      return json({
+        user,
+        access: "full",
+        entitlement: { plan: "max", status: "active", period_end: "2027-12-31T00:00:00.000Z" },
+        usage: { analyses: 0, questions: 0, drafts: 0, storage_bytes: 0 },
+        caps: { analyses: 150, analysesHard: 300, questions: 600, questionsHard: 1200, drafts: 150, draftsHard: 300 },
+        fair_use_draft: true,
+        forwarding_enabled: false,
+      });
+    }
+    if (path === "/api/briefing") {
+      return json({ date: "2026-12-06", headline: "Ma nincs sürgős teendőd.", urgent: [], soon: [], total: 0, week: [], ai: false, date_by_code: true });
+    }
+    if (path === "/api/cases") return json({ cases: [], access: "full" });
+    if (path === "/api/vault") return json({ documents: [] });
+    if (path === "/api/settings") return json({ prefs: {}, passkeys: [], access: "full" });
+    return json({ error: "not_found", message_hu: "Nem található.", message_en: "Not found." }, 404);
+  });
+}
 
 async function openClean(page: Page, path: string) {
+  await stubApi(page);
   const errors: string[] = [];
   page.on("pageerror", (err) => errors.push(err.message));
   page.on("console", (msg) => {
@@ -76,23 +117,29 @@ test("public and empty states have no console errors", async ({ page }) => {
   }
 });
 
-test("privacy draft and sign-in age gate", async ({ page }) => {
+test("privacy draft stays marked and test mode skips the email form", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await openClean(page, "/privacy.html");
   await expect(page.locator("body")).toContainText("Tervezet");
-  await openClean(page, "/signin.html?lang=en");
-  await expect(page.getByRole("checkbox")).toBeVisible();
-  await expect(page.locator("body")).toContainText("18");
   await expect(page.locator("body")).not.toContainText("checkout");
   await expect(page.locator("body")).not.toContainText("Stripe");
+  await expect(page.locator("[data-test-banner]")).toBeVisible();
+  await expect(page.locator('a[href="signin.html"]:visible')).toHaveCount(0);
+  await openClean(page, "/signin.html?lang=en");
+  await page.waitForURL(/today\.html/);
+  await expect(page.locator("input[type=email]")).toHaveCount(0);
+  await expect(page.locator("[data-test-banner]")).toContainText("Test mode");
 });
 
-test("unsigned app routes go to sign-in", async ({ page }) => {
+test("test mode opens the members area without sign-in", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await openClean(page, "/today.html");
-  await expect(page).toHaveURL(/signin\.html/);
+  await expect(page).toHaveURL(/today\.html/);
+  await expect(page.locator("[data-test-banner]")).toBeVisible();
+  await expect(page.locator("body")).toContainText("Minden rendben");
   await openClean(page, "/cases.html?theme=dark&lang=en");
-  await expect(page).toHaveURL(/signin\.html/);
+  await expect(page).toHaveURL(/cases\.html/);
+  await expect(page.locator("input[type=email]")).toHaveCount(0);
 });
 
 test("fair-use and privacy copy stay marked as drafts", async ({ page }) => {

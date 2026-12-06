@@ -29,6 +29,7 @@
   "vars": {
     "APP_ORIGIN": "https://xxnoelw.github.io",
     "DEV": "0",
+    "TEST_MODE": "1",
     "MOCK_AI": "0",
     "MOCK_EMAIL": "0",
     "AI_TEXT_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",

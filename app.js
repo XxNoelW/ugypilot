@@ -20,7 +20,10 @@
       "banner.cancelled": "A tagságod le van mondva. Eddig használhatod: {0}.",
       "banner.readonly": "A tagságod lejárt. Az ügyeidet megnézheted és exportálhatod, új elemzés nincs.",
       "empty.today.h": "Minden rendben. Ma nincs teendőd.",
-      "who.guest": "Fiók"
+      "who.guest": "Fiók",
+      "test.banner": "Tesztmód: nincs belépés, az adatok egy ideiglenes tesztfiókhoz tartoznak.",
+      "test.open": "Megnyitom az appot",
+      "test.off": "A teszt belépés még nincs bekapcsolva a szerveren."
     },
     en: {
       "err.generic": "Something went wrong. Try again.",
@@ -38,7 +41,10 @@
       "banner.cancelled": "Your membership is cancelled. You can use it until {0}.",
       "banner.readonly": "Your membership has ended. You can view and export your cases. New analysis is off.",
       "empty.today.h": "You are clear. Nothing is due today.",
-      "who.guest": "Account"
+      "who.guest": "Account",
+      "test.banner": "Test mode: no sign-in, data is a temporary test account",
+      "test.open": "Open the app",
+      "test.off": "Test sign-in is not switched on on the server yet."
     }
   };
 
@@ -69,7 +75,40 @@
     });
   }
   function onProduction() { return location.hostname === "xxnoelw.github.io"; }
+  function testMode() { return !!(window.UGYPILOT_CONFIG && window.UGYPILOT_CONFIG.testMode); }
   function token() { return localStorage.getItem("up-token") || ""; }
+  let guestInflight = null;
+  async function ensureGuest() {
+    if (!testMode()) return false;
+    if (token()) {
+      try {
+        const me = await api("/api/me");
+        if (me && me.access && me.access !== "none") return true;
+      } catch (err) {
+        if (!err || err.status !== 401) throw err;
+        localStorage.removeItem("up-token");
+      }
+    }
+    if (!guestInflight) {
+      guestInflight = api("/api/auth/guest", { method: "POST", json: {} }).then((data) => {
+        if (!data || !data.token) throw new Error("guest");
+        localStorage.setItem("up-token", data.token);
+        return true;
+      }).finally(() => { guestInflight = null; });
+    }
+    return guestInflight;
+  }
+  function applyTestChrome() {
+    if (!testMode()) return;
+    document.querySelectorAll('a[href="signin.html"], a[href^="signin.html?"]').forEach((el) => { el.hidden = true; });
+    if (!document.querySelector("[data-test-banner]")) {
+      const bar = document.createElement("div");
+      bar.className = "banner info";
+      bar.setAttribute("data-test-banner", "");
+      bar.innerHTML = "<span>" + esc(t("test.banner")) + '</span> <a href="today.html">' + esc(t("test.open")) + "</a>";
+      document.body.prepend(bar);
+    }
+  }
   function apiBase() { return String(window.UGYPILOT_API || "").replace(/\/$/, ""); }
 
   function applyTheme(mode) {
@@ -485,6 +524,7 @@
       if (event.target.closest("[data-export]")) {
         try {
           const res = await fetch(apiBase() + "/api/export", { headers: { authorization: "Bearer " + token() } });
+          if (!res.ok) throw new Error(t("err.generic"));
           const blob = await res.blob();
           const a = document.createElement("a");
           a.href = URL.createObjectURL(blob);
@@ -515,7 +555,7 @@
         if (box && !suggest) box.value = "";
         try {
           const data = await api("/api/ask", { method: "POST", json: { question } });
-          const cites = (data.citations || []).map((c) => '<a class="cite" href="case.html?id=' + encodeURIComponent(c.id) + '"><span class="src">' + c.n + "</span>" + esc(c.title) + "</a>").join("");
+          const cites = (data.citations || []).map((c) => '<a class="cite" href="case.html?id=' + encodeURIComponent(c.case_id || "") + '"><span class="src">' + c.n + "</span>" + esc(c.title) + "</a>").join("");
           if (log) log.insertAdjacentHTML("beforeend", '<div class="msg ai"><span class="badge badge-ai">' + icon("i-sparkles") + esc(t("ai.label")) + "</span><p>" + esc(data.answer) + '</p><div class="cites">' + cites + '</div><p class="xs faint">' + esc(t("as.code")) + "</p></div>");
         } catch (e) { toast(e.message || t("err.generic")); }
       }
@@ -642,9 +682,31 @@
     applyType(type);
     applyLang();
     applyPrice();
+    applyTestChrome();
     wireChrome();
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("sw.js").catch(() => {});
+    }
+
+    if (page === "signin.html" || page === "signin-sent.html" || page === "signin-error.html" || page === "locked.html") {
+      if (testMode()) {
+        try {
+          await ensureGuest();
+          const keep = new URLSearchParams();
+          if (params.get("lang")) keep.set("lang", params.get("lang"));
+          if (params.get("theme")) keep.set("theme", params.get("theme"));
+          location.replace("today.html" + (keep.toString() ? "?" + keep.toString() : ""));
+          return;
+        } catch (err) {
+          const note = document.createElement("div");
+          note.className = "notice warn";
+          note.textContent = err && err.status === 404 ? t("test.off") : (err && err.message) || t("err.offline");
+          const host = document.querySelector(".auth-card") || document.querySelector(".page") || document.body;
+          host.prepend(note);
+          unhide();
+          return;
+        }
+      }
     }
 
     if (page === "signin.html") {
@@ -757,15 +819,30 @@
     }
 
     if (!GATED.has(page)) { unhide(); return; }
-    if (!token()) {
+    if (testMode()) {
+      try { await ensureGuest(); }
+      catch (e) {
+        mount('<div class="notice warn" role="alert"><div><b>' + esc(t("test.banner")) + "</b><br>" + esc(e && e.status === 404 ? t("test.off") : (e && e.message) || t("err.offline")) + "</div></div>");
+        return;
+      }
+    } else if (!token()) {
       location.replace("signin.html?next=" + encodeURIComponent(page + location.search));
       return;
     }
     let me;
     try { me = await api("/api/me"); }
     catch (e) {
-      mount('<div class="notice danger" role="alert">' + icon("i-wifi-off") + "<div><b>" + esc(t("er.h")) + "</b><br>" + esc(e.message || t("err.offline")) + "</div></div>");
-      return;
+      if (testMode() && e && e.status === 401) {
+        localStorage.removeItem("up-token");
+        try { await ensureGuest(); me = await api("/api/me"); }
+        catch (err) {
+          mount('<div class="notice warn" role="alert"><div>' + esc((err && err.message) || t("err.offline")) + "</div></div>");
+          return;
+        }
+      } else {
+        mount('<div class="notice danger" role="alert">' + icon("i-wifi-off") + "<div><b>" + esc(t("er.h")) + "</b><br>" + esc(e.message || t("err.offline")) + "</div></div>");
+        return;
+      }
     }
     paintWho(me);
     const usage = me.usage || {};
@@ -776,7 +853,11 @@
       const num = el.querySelector(".num");
       if (num) num.textContent = (usage.analyses || 0) + " / " + cap;
     });
-    if (me.access === "none" && page !== "locked.html") { location.replace("locked.html"); return; }
+    if (me.access === "none" && page !== "locked.html") {
+      if (testMode()) { location.replace("today.html"); return; }
+      location.replace("locked.html");
+      return;
+    }
     if (me.access !== "none" && page === "locked.html") { location.replace("today.html"); return; }
     if ((me.access === "full" || me.access === "cancelled") && !me.user.ai_disclosed_at && page !== "onboarding-welcome.html" && page !== "add.html" && page !== "analyzing.html") {
       location.replace("onboarding-welcome.html");
