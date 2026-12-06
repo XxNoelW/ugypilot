@@ -9,7 +9,7 @@ npx wrangler deploy
 
 `database_id` in `wrangler.jsonc` is the placeholder `00000000-0000-0000-0000-000000000000`. Replace it before the first deploy. `npx wrangler deploy` will fail until that id is a real D1 database.
 
-Local tests use Miniflare and do not need a Cloudflare login. `remote` is `false` on the D1, R2, and AI bindings so `wrangler dev` stays on your machine.
+Local tests use Miniflare and do not need a Cloudflare login. `remote` is `false` on the D1 and AI bindings so `wrangler dev` stays on your machine.
 
 ## 1. Resources to create
 
@@ -17,16 +17,25 @@ Local tests use Miniflare and do not need a Cloudflare login. `remote` is `false
 |---|---|---|
 | Worker | `ugypilot` | — |
 | D1 | `ugypilot` | `DB` |
-| R2 bucket | `ugypilot-files` | `FILES` |
+| R2 bucket (optional) | `ugypilot-files` | `FILES` |
 | Workers AI | (account AI) | `AI` |
 | Cron | `0 5 * * *` (05:00 UTC) | scheduled handler |
 
 ```bash
 npx wrangler d1 create ugypilot
-npx wrangler r2 bucket create ugypilot-files
 ```
 
-Copy the printed D1 UUID into `database_id` in `wrangler.jsonc`.
+Copy the printed D1 UUID into `database_id` in `wrangler.jsonc` if it is still the placeholder.
+
+R2 is optional. This account does not have R2, so `wrangler.jsonc` has no `r2_buckets` block and `FILES` is unset. Uploads are then stored in D1 table `document_chunks` (48 KB raw chunks, 1.5 MB cap per file). When R2 is enabled later, add the binding and new uploads go to the bucket:
+
+```jsonc
+"r2_buckets": [{ "binding": "FILES", "bucket_name": "ugypilot-files", "remote": false }]
+```
+
+```bash
+npx wrangler r2 bucket create ugypilot-files
+```
 
 Workers AI is enabled by the `ai` binding. The default models (change them in `wrangler.jsonc` `vars` if you prefer others) are:
 
@@ -42,7 +51,7 @@ Text letters are read by both models. Dates and amounts are then recomputed in c
 npx wrangler d1 migrations apply ugypilot --remote
 ```
 
-For a local database: `npx wrangler d1 migrations apply ugypilot --local`.
+That applies every file in `migrations/`, including `0002_document_chunks.sql` (required for uploads while R2 is off). For a local database: `npx wrangler d1 migrations apply ugypilot --local`.
 
 ## 3. Secrets and variables
 

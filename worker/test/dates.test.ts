@@ -65,6 +65,26 @@ describe("deadlines", () => {
     expect(addDays("2026-12-31", 1)).toBe("2027-01-01");
   });
 
+  it("uses the cancellation deadline 30 days before renewal, not the renewal date", () => {
+    const text = "A Példa Biztosító Zrt. tájékoztatja, hogy lakásbiztosítása 2027. január 15-én automatikusan megújul, az éves díj 64 800 Ft lesz. Ha nem kívánja megújítani, legkésőbb 30 nappal a fordulónap előtt írásban mondja fel.";
+    const dates = deriveDeadline(text, ["2027-01-15"], "2026-12-06");
+    expect(dates.due).toBe("2026-12-16");
+    expect(dates.method).toBe("before");
+    const built = buildCaseFromModels(text, [null, null], "2026-12-06");
+    expect(built.due).toBe("2026-12-16");
+    expect(built.sender).toBe("Példa Biztosító Zrt");
+    expect(built.amount).toBe(64800);
+  });
+
+  it("counts days-within from the letter date, or from today when the letter has no date", () => {
+    const fromLetter = deriveDeadline("Kelt: 2026. december 1. Válaszoljon 8 napon belül.", [], "2026-12-06");
+    expect(fromLetter.due).toBe("2026-12-09");
+    expect(fromLetter.method).toBe("offset");
+    const fromToday = deriveDeadline("Kérjük, 8 napon belül jelezze vissza.", [], "2026-12-06");
+    expect(fromToday.due).toBe("2026-12-14");
+    expect(fromToday.method).toBe("offset");
+  });
+
   it("formats today in Europe/Budapest", () => {
     expect(budapestToday(new Date("2026-12-06T22:30:00Z"))).toBe("2026-12-06");
     expect(budapestToday(new Date("2026-12-06T23:30:00Z"))).toBe("2026-12-07");

@@ -1,5 +1,6 @@
 import { citeFor } from "./kb";
 import {
+  budapestToday,
   deriveDeadline,
   extractAmounts,
   ifIgnoredQuote,
@@ -76,14 +77,19 @@ export function parseModelJson(raw: string): ModelExtract | null {
       } else if (key === "quotes" && Array.isArray(value)) {
         out.quotes = value.map((s) => sanitizeModelText(s, 240)).filter(Boolean).slice(0, 8);
       } else if (key === "amount") {
-        out.amount = typeof value === "number" ? value : null;
+        if (typeof value === "number" && Number.isFinite(value)) out.amount = value;
+        else if (typeof value === "string" && value.trim()) {
+          const n = Number(value.replace(/[\s\u00a0]/g, "").replace(",", "."));
+          out.amount = Number.isFinite(n) ? n : null;
+        } else out.amount = null;
       } else if (key === "risk") {
         out.risk = sanitizeModelText(value, 20).toLowerCase();
       } else if (typeof value === "string" || value == null) {
         (out as Record<string, unknown>)[key] = typeof value === "string" ? sanitizeModelText(value, key === "summary" ? 700 : 200) : null;
       }
     }
-    return out;
+    const useful = !!(out.title || out.summary || out.sender || out.demand || (out.steps && out.steps.length) || out.due_date || out.amount != null || (out.quotes && out.quotes.length));
+    return useful ? out : null;
   } catch {
     return null;
   }
@@ -93,6 +99,16 @@ function inText(needle: string | null | undefined, source: string): boolean {
   if (!needle) return false;
   const n = needle.trim().toLowerCase();
   return n.length >= 3 && source.toLowerCase().includes(n);
+}
+
+/** Company named in the letter, for when the model omits the sender. */
+export function extractSender(text: string): string | null {
+  const re = /(?:^|[.!?\n]\s*)(?:A|Az)\s+([\p{Lu}][\p{L}\p{N}.&'’-]*?(?:\s+[\p{Lu}\p{N}][\p{L}\p{N}.&'’-]*?){0,6}\s+(?:Zrt|Kft|Bt|Nyrt|Kht)\.?)/u;
+  const named = text.match(re);
+  const raw = named?.[1] ?? text.match(/([\p{Lu}][\p{L}\p{N}.&'’-]*(?:\s+[\p{Lu}\p{N}][\p{L}\p{N}.&'’-]*){0,5}\s+(?:Zrt|Kft|Bt|Nyrt)\.?)/u)?.[1];
+  if (!raw) return null;
+  const cleaned = raw.replace(/\.$/, "").replace(/\s+/g, " ").trim();
+  return cleaned.length >= 3 && cleaned.length <= 80 ? cleaned : null;
 }
 
 const SAFE_STEPS = [
@@ -107,9 +123,9 @@ const DEFAULT_STEPS = [
   "Ha válaszolsz, a piszkozatot te küldöd el.",
 ];
 
-export function buildCaseFromModels(text: string, models: (ModelExtract | null)[]): BuiltCase {
+export function buildCaseFromModels(text: string, models: (ModelExtract | null)[], todayIso = budapestToday()): BuiltCase {
   const usable = models.filter((m): m is ModelExtract => !!m);
-  const deadline = deriveDeadline(text, usable.map((m) => m.due_date));
+  const deadline = deriveDeadline(text, usable.map((m) => m.due_date), todayIso);
   const amount = pickAmount(text, usable.map((m) => m.amount ?? null));
   const modelAmounts = usable.map((m) => (typeof m.amount === "number" ? String(m.amount) : ""));
   const modelDues = usable.map((m) => m.due_date || "");
@@ -117,7 +133,11 @@ export function buildCaseFromModels(text: string, models: (ModelExtract | null)[
     (modelAmounts.filter(Boolean).length > 0 && new Set(modelAmounts).size > 1) ||
     (modelDues.filter(Boolean).length > 0 && new Set(modelDues).size > 1);
 
-  const senderCandidate = usable.map((m) => m.sender).find((s) => inText(s, text)) || usable.find((m) => m.sender)?.sender || null;
+  let senderCandidate = usable.map((m) => m.sender).find((s) => inText(s, text)) || null;
+  if (!senderCandidate) {
+    const coded = extractSender(text);
+    if (coded && inText(coded, text)) senderCandidate = coded;
+  }
   const senderGrounded = inText(senderCandidate, text);
   const typeCandidate = sanitizeModelText(usable.find((m) => m.type)?.type, 80) || "levél";
   const title = sanitizeModelText(usable.find((m) => m.title)?.title, 120) || typeCandidate || "Új ügy";

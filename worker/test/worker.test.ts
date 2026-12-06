@@ -165,6 +165,72 @@ describe("reminders", () => {
   });
 });
 
+const INSURANCE = "A Példa Biztosító Zrt. tájékoztatja, hogy lakásbiztosítása 2027. január 15-én automatikusan megújul, az éves díj 64 800 Ft lesz. Ha nem kívánja megújítani, legkésőbb 30 nappal a fordulónap előtt írásban mondja fel.";
+
+describe("live model shapes and D1 files", () => {
+  it("reads a parsed object response and keeps the action deadline", async () => {
+    const envAi = {
+      ...base,
+      MOCK_AI: "0",
+      AI: {
+        async run() {
+          return {
+            response: {
+              title: "Felmondási határidő",
+              sender: "Példa Biztosító Zrt.",
+              summary: "A biztosító 30 nappal a fordulónap előtt kéri a felmondást.",
+              amount: 64800,
+              currency: "HUF",
+              due_date: "2027-01-15",
+              demand: "Írásban mondja fel, ha nem kéri a megújítást.",
+              risk: "low",
+              steps: ["Küldjön felmondó levelet."],
+              quotes: ["64 800 Ft"],
+            },
+            usage: { prompt_tokens: 12, completion_tokens: 40 },
+          };
+        },
+      },
+    } as unknown as Env;
+    const res = await handleRequest(new Request("https://ugypilot.knoel99-morcik.workers.dev/api/demo", {
+      method: "POST",
+      headers: { "CF-Connecting-IP": "203.0.113.77" },
+      body: JSON.stringify({ text: INSURANCE }),
+    }), envAi, {} as ExecutionContext);
+    expect(res.status).toBe(200);
+    const body = await res.json() as { summary: string; sender: string; due_at: string; amount: number };
+    expect(body.summary).toContain("felmond");
+    expect(body.summary).not.toContain("A levelet beolvastuk");
+    expect(body.sender).toContain("Példa Biztosító");
+    expect(body.due_at).toBe("2026-12-16");
+    expect(body.amount).toBe(64800);
+  });
+
+  it("stores an upload in D1 chunks when FILES is missing and serves it back", async () => {
+    const token = await signIn("files@example.com");
+    await grant("files@example.com", "active", "2027-06-01T00:00:00.000Z");
+    const payload = "X".repeat(100_000);
+    const form = new FormData();
+    form.set("file", new File([payload], "level.txt", { type: "text/plain" }));
+    form.set("kind", "letter");
+    const envNoR2 = { ...base, FILES: undefined } as unknown as Env;
+    const res = await handleRequest(new Request("https://ugypilot.knoel99-morcik.workers.dev/api/analyze", {
+      method: "POST",
+      headers: { authorization: `Bearer ${token}` },
+      body: form,
+    }), envNoR2, {} as ExecutionContext);
+    expect(res.status).toBe(200);
+    const created = await res.json() as { id: string };
+    const doc = await base.DB.prepare("SELECT id FROM documents WHERE case_id = ?").bind(created.id).first<{ id: string }>();
+    const chunks = await base.DB.prepare("SELECT count(*) AS n FROM document_chunks WHERE document_id = ?").bind(doc!.id).first<{ n: number }>();
+    expect(chunks!.n).toBeGreaterThan(1);
+    const download = await handleRequest(new Request(`https://ugypilot.knoel99-morcik.workers.dev/api/documents/${doc!.id}?download=1`, {
+      headers: { authorization: `Bearer ${token}` },
+    }), envNoR2, {} as ExecutionContext);
+    expect(await download.text()).toBe(payload);
+  });
+});
+
 describe("cors", () => {
   it("allows the GitHub Pages origin and rejects others", async () => {
     const ok = await handleRequest(new Request("https://ugypilot.knoel99-morcik.workers.dev/api/health", {
