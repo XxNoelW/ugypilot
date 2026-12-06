@@ -14,15 +14,8 @@
     {
       "binding": "DB",
       "database_name": "ugypilot",
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "100d84db-f5d1-464b-b529-3c3b4cdbd5a9",
       "migrations_dir": "migrations",
-      "remote": false
-    }
-  ],
-  "r2_buckets": [
-    {
-      "binding": "FILES",
-      "bucket_name": "ugypilot-files",
       "remote": false
     }
   ],
