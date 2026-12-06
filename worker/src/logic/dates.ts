@@ -9,7 +9,7 @@ export type Deadline = {
   due: string | null;
   needsReview: boolean;
   confidence: "hi" | "md" | "lo";
-  method: "phrase" | "offset" | "single" | "latest" | "none";
+  method: "before" | "phrase" | "offset" | "single" | "latest" | "none";
 };
 
 const MONTHS: Record<string, number> = {
@@ -147,32 +147,64 @@ export function extractExplicitDates(text: string): FoundDate[] {
 }
 
 const PHRASE = /határidő|határideje|befizetési|fizetési határidő|esedékes|due date|\bdue\b|by the/iu;
+const EVENT = /megújul|megujul|fordul|lejár|lejar|évfordul|evfordul|renew/iu;
+const LETTER_DATE = /kelt|keltez|dátum|datum|kézbesít|kezbesit|kézhez|kezhez|\bdated\b/iu;
 
-export function deriveDeadline(text: string, modelDates: (string | null | undefined)[]): Deadline {
+type Action = { due: string; method: Deadline["method"] };
+
+function daysIn(match: RegExpMatchArray): number | null {
+  const n = Number(match[1]);
+  return n > 0 && n < 400 ? n : null;
+}
+
+/** "30 nappal a fordulónap előtt", "8 napon belül", "15 days before". */
+export function deriveDeadline(text: string, modelDates: (string | null | undefined)[], todayIso?: string): Deadline {
   const dates = extractExplicitDates(text);
-  const offsets = [...text.matchAll(/(\d{1,3})\s*nap(?:on)?\s*belül/giu), ...text.matchAll(/within\s+(\d{1,3})\s+days/gi)];
-  const offsetDays = offsets.map((m) => Number(m[1])).filter((n) => n > 0 && n < 400);
-
   let due: string | null = null;
   let method: Deadline["method"] = "none";
   let needsReview = false;
   let confidence: Deadline["confidence"] = "lo";
 
-  const phraseDate = dates.find((d) => {
-    const before = text.slice(Math.max(0, d.index - 80), d.index);
-    return PHRASE.test(before);
-  });
+  const actions: Action[] = [];
 
-  if (phraseDate) {
-    due = phraseDate.iso;
-    method = "phrase";
+  for (const match of text.matchAll(/(\d{1,3})\s*nappal(?:\s+\S+){0,8}?\s+el[oő]tt/giu)) {
+    const days = daysIn(match);
+    const anchor = days == null ? null : anchorBefore(text, dates, match.index ?? 0);
+    if (days != null && anchor) actions.push({ due: addDays(anchor.iso, -days), method: "before" });
+  }
+  for (const match of text.matchAll(/(\d{1,3})\s+days?\s+before\b/gi)) {
+    const days = daysIn(match);
+    const anchor = days == null ? null : anchorBefore(text, dates, match.index ?? 0);
+    if (days != null && anchor) actions.push({ due: addDays(anchor.iso, -days), method: "before" });
+  }
+
+  const phraseDate = dates.find((d) => PHRASE.test(text.slice(Math.max(0, d.index - 80), d.index)));
+  if (phraseDate) actions.push({ due: phraseDate.iso, method: "phrase" });
+
+  const within = [
+    ...text.matchAll(/(\d{1,3})\s*nap(?:on|pal)?\s*bel[uü]l/giu),
+    ...text.matchAll(/within\s+(\d{1,3})\s+days/gi),
+  ].map(daysIn).filter((n): n is number => n != null);
+  if (within.length) {
+    const base = withinBase(text, dates, todayIso);
+    if (base) {
+      for (const days of within) actions.push({ due: addDays(base, days), method: "offset" });
+      if (within.length > 1) needsReview = true;
+    }
+  }
+
+  const before = actions.find((a) => a.method === "before");
+  if (before) {
+    due = before.due;
+    method = "before";
     confidence = "hi";
-  } else if (offsetDays.length && dates.length) {
-    const base = dates[0];
-    due = addDays(base.iso, offsetDays[0]);
-    method = "offset";
+    if (actions.some((a) => a.due !== before.due)) needsReview = true;
+  } else if (actions.length) {
+    const chosen = [...actions].sort((a, b) => a.due < b.due ? -1 : 1)[0];
+    due = chosen.due;
+    method = chosen.method;
     confidence = "hi";
-    if (offsetDays.length > 1 || dates.length > 1) needsReview = true;
+    if (new Set(actions.map((a) => a.due)).size > 1) needsReview = true;
   } else if (dates.length === 1) {
     due = dates[0].iso;
     method = "single";
@@ -188,17 +220,37 @@ export function deriveDeadline(text: string, modelDates: (string | null | undefi
   if (models.length) {
     const uniqueModels = [...new Set(models)];
     if (uniqueModels.length > 1) needsReview = true;
-    if (due && uniqueModels.some((d) => d !== due)) {
+    // A "before" action date is authoritative. Models often repeat the event date.
+    if (due && method !== "before" && uniqueModels.some((d) => d !== due)) {
       needsReview = true;
       if (confidence === "hi") confidence = "md";
     }
-    if (!due) {
-      // A model date is never accepted on its own.
-      needsReview = true;
-    }
+    if (!due) needsReview = true;
   }
 
   return { due, needsReview, confidence, method };
+}
+
+function letterDate(text: string, dates: FoundDate[]): FoundDate | null {
+  return dates.find((d) => LETTER_DATE.test(text.slice(Math.max(0, d.index - 40), d.index))) ?? null;
+}
+
+function withinBase(text: string, dates: FoundDate[], todayIso?: string): string | null {
+  const letter = letterDate(text, dates);
+  if (letter) return letter.iso;
+  const plain = dates.filter((d) => !EVENT.test(text.slice(Math.max(0, d.index - 30), d.index + d.raw.length + 48)));
+  if (plain.length === 1) return plain[0].iso;
+  return todayIso ?? null;
+}
+
+function anchorBefore(text: string, dates: FoundDate[], phraseIndex: number): FoundDate | null {
+  const eventish = dates.filter((d) => {
+    const window = text.slice(Math.max(0, d.index - 30), d.index + d.raw.length + 48);
+    return EVENT.test(window);
+  });
+  const pool = eventish.length ? eventish : dates.filter((d) => d.index < phraseIndex);
+  if (!pool.length) return dates[0] ?? null;
+  return [...pool].sort((a, b) => Math.abs(a.index - phraseIndex) - Math.abs(b.index - phraseIndex))[0];
 }
 
 function parseHuNumber(raw: string): number | null {

@@ -1,6 +1,7 @@
 import type { Env } from "./env";
 import { ALLOWED_ORIGIN, FAST_MODEL, TEXT_MODEL } from "./env";
 import { pdfToText, readWithModels, runText, transcribeImage } from "./ai";
+import { deleteFile, D1_FILE_CAP, loadFile, storeFile } from "./files";
 import { deliver, emailConfigured, signInMail } from "./email";
 import { runReminders } from "./reminders";
 import { verifyTurnstile } from "./turnstile";
@@ -203,21 +204,9 @@ async function saveBuilt(env: Env, user: User, built: BuiltCase, text: string, f
   const caseId = crypto.randomUUID();
   const docId = crypto.randomUUID();
   const now = new Date().toISOString();
-  let r2Key: string | null = null;
-  let bodyB64: string | null = null;
   const bytes = file?.bytes.byteLength ?? new TextEncoder().encode(text).byteLength;
-  if (file) {
-    if (env.FILES) {
-      r2Key = `${user.id}/${docId}`;
-      await env.FILES.put(r2Key, file.bytes, { httpMetadata: { contentType: file.mime } });
-    } else if (file.bytes.byteLength <= 400_000) {
-      let bin = "";
-      for (const b of file.bytes) bin += String.fromCharCode(b);
-      bodyB64 = btoa(bin);
-    } else {
-      throw new Error("storage");
-    }
-  }
+  if (file && !env.FILES && file.bytes.byteLength > D1_FILE_CAP) throw new Error("storage");
+  const r2Key = file ? await storeFile(env, user.id, docId, file.bytes, file.mime) : null;
   const hash = await sha256Hex(text.slice(0, 5000) + ":" + String(bytes));
   const status = built.risk === "high" ? "open" : "open";
   await env.DB.batch([
@@ -228,7 +217,7 @@ async function saveBuilt(env: Env, user: User, built: BuiltCase, text: string, f
     env.DB.prepare(
       `INSERT INTO documents (id, user_id, case_id, kind, r2_key, mime, sha256, text, bytes, body_b64, filename, created_at)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
-    ).bind(docId, user.id, caseId, kind, r2Key, file?.mime ?? "text/plain", hash, text, bytes, bodyB64, file?.filename ?? "paste.txt", now),
+    ).bind(docId, user.id, caseId, kind, r2Key, file?.mime ?? "text/plain", hash, text, bytes, null, file?.filename ?? "paste.txt", now),
     env.DB.prepare("INSERT INTO events (id, case_id, type, at, payload) VALUES (?, ?, 'created', ?, ?)")
       .bind(crypto.randomUUID(), caseId, now, JSON.stringify({ ai: true, models_disagreed: built.modelsDisagreed })),
   ]);
@@ -510,7 +499,7 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
       ).bind(ipHash, today).run();
       const locale = body.locale === "en" ? "en" : "hu";
       const models = await readWithModels(env, text, locale, true);
-      const built = buildCaseFromModels(text, models);
+      const built = buildCaseFromModels(text, models, today);
       return json(request, publicBuilt(built, today));
     }
 
@@ -624,7 +613,7 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
       if (!["letter", "contract", "warranty", "bill", "other"].includes(kind)) kind = "other";
       const strong = !overFair(usage, caps, "analyses");
       const models = await readWithModels(env, text, user.locale, strong);
-      const built = buildCaseFromModels(text, models);
+      const built = buildCaseFromModels(text, models, today);
       const caseId = await saveBuilt(env, user, built, text, file, kind, today);
       await maybeDraft(env, user, caseId, built, today);
       return json(request, { id: caseId, ...publicBuilt(built, today), saved: true });
@@ -692,7 +681,7 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
       const tone = body.tone === "firm" || body.tone === "short" ? body.tone : "polite";
       if (row.risk_level === "high" && body.confirm !== true) return fail(request, "risk_high", 409);
       const doc = await env.DB.prepare("SELECT text FROM documents WHERE case_id = ? LIMIT 1").bind(row.id).first<{ text: string }>();
-      const built = buildCaseFromModels(doc?.text || row.summary || "", []);
+      const built = buildCaseFromModels(doc?.text || row.summary || "", [], today);
       built.risk = row.risk_level === "high" ? "high" : "low";
       if (row.risk_level === "high") built.risk = "low";
       built.title = row.title;
@@ -768,19 +757,11 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
       const denied = requireRead();
       if (denied) return denied;
       const doc = await env.DB.prepare("SELECT * FROM documents WHERE id = ? AND user_id = ?").bind(docMatch[1], user.id).first<{
-        r2_key: string | null; body_b64: string | null; mime: string | null; filename: string | null; text: string | null;
+        id: string; r2_key: string | null; body_b64: string | null; mime: string | null; filename: string | null; text: string | null;
       }>();
       if (!doc) return fail(request, "not_found", 404);
       if (url.searchParams.get("download") === "1") {
-        let bytes: Uint8Array | null = null;
-        if (doc.r2_key && env.FILES) {
-          const obj = await env.FILES.get(doc.r2_key);
-          if (obj) bytes = new Uint8Array(await obj.arrayBuffer());
-        } else if (doc.body_b64) {
-          const bin = atob(doc.body_b64);
-          bytes = new Uint8Array(bin.length);
-          for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        }
+        const bytes = await loadFile(env, doc);
         if (!bytes) {
           return new Response(doc.text || "", { headers: { "content-type": "text/plain; charset=utf-8", ...Object.fromEntries(cors(request)) } });
         }
@@ -795,9 +776,9 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
     if (docMatch && request.method === "DELETE") {
       const denied = requireWrite();
       if (denied) return denied;
-      const doc = await env.DB.prepare("SELECT r2_key FROM documents WHERE id = ? AND user_id = ?").bind(docMatch[1], user.id).first<{ r2_key: string | null }>();
+      const doc = await env.DB.prepare("SELECT id, r2_key FROM documents WHERE id = ? AND user_id = ?").bind(docMatch[1], user.id).first<{ id: string; r2_key: string | null }>();
       if (!doc) return fail(request, "not_found", 404);
-      if (doc.r2_key && env.FILES) await env.FILES.delete(doc.r2_key);
+      await deleteFile(env, doc);
       await env.DB.prepare("DELETE FROM documents WHERE id = ?").bind(docMatch[1]).run();
       return json(request, { ok: true });
     }
@@ -903,6 +884,7 @@ export async function handleRequest(request: Request, env: Env, ctx: ExecutionCo
         env.DB.prepare("DELETE FROM facts WHERE case_id IN (SELECT id FROM cases WHERE user_id = ?)").bind(id),
         env.DB.prepare("DELETE FROM events WHERE case_id IN (SELECT id FROM cases WHERE user_id = ?)").bind(id),
         env.DB.prepare("DELETE FROM reminders WHERE user_id = ?").bind(id),
+        env.DB.prepare("DELETE FROM document_chunks WHERE document_id IN (SELECT id FROM documents WHERE user_id = ?)").bind(id),
         env.DB.prepare("DELETE FROM documents WHERE user_id = ?").bind(id),
         env.DB.prepare("DELETE FROM cases WHERE user_id = ?").bind(id),
         env.DB.prepare("DELETE FROM sessions WHERE user_id = ?").bind(id),
