@@ -7,7 +7,7 @@
   var gate={"today.html":1,"cases.html":1,"case.html":1,"case-risk.html":1,"vault.html":1,"ask.html":1,"me.html":1,"settings.html":1,"add.html":1,"reply.html":1,"review.html":1,"analyzing.html":1,"onboarding-welcome.html":1,"expired.html":1,"cancelled.html":1,"locked.html":1,"today-error.html":1};
   if(!gate[page])return;
   document.documentElement.setAttribute("data-boot","1");
-  try{ if(!localStorage.getItem("up-token")) location.replace("signin.html?next="+encodeURIComponent(page+location.search)); }catch(e){}
+  
 })();
 </script>
 <style>html[data-boot="1"] .page,html[data-boot="1"] .auth-card{visibility:hidden}</style>

@@ -29,9 +29,19 @@ test("save UI screenshots", async ({ browser }) => {
   await page.screenshot({ path: `${out}/membership-founding-mobile.png` });
 
   await page.unroute("**/config.js");
+  await page.route("https://ugypilot.knoel99-morcik.workers.dev/**", async (route) => {
+    const path = new URL(route.request().url()).pathname;
+    const user = { id: "guest-1", email: "guest-abc@test.local", locale: "hu", created_at: "2026-12-06T00:00:00.000Z", ai_disclosed_at: "2026-12-06T00:00:00.000Z" };
+    const body = path === "/api/auth/guest"
+      ? { token: "test-token-test-token-test", user, access: "full", test_mode: true }
+      : path === "/api/briefing"
+        ? { date: "2026-12-06", headline: "Ma nincs sürgős teendőd.", urgent: [], soon: [], total: 0, week: [], ai: false, date_by_code: true }
+        : { user, access: "full", entitlement: { plan: "max", status: "active", period_end: "2027-12-31T00:00:00.000Z" }, usage: { analyses: 0, questions: 0, drafts: 0, storage_bytes: 0 }, caps: { analyses: 150, analysesHard: 300, questions: 600, questionsHard: 1200, drafts: 150, draftsHard: 300 }, fair_use_draft: true, forwarding_enabled: false };
+    await route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify(body) });
+  });
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto("/signin.html?theme=light&lang=hu");
-  await page.screenshot({ path: `${out}/signin-desktop.png` });
+  await page.goto("/today.html?theme=light&lang=hu");
+  await page.screenshot({ path: `${out}/test-mode-today-desktop.png` });
 
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/privacy.html?theme=dark&lang=hu");

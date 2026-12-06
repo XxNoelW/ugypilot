@@ -5,6 +5,7 @@
                       and the "Alapító ár" badge when price.founding.badge is true
    There is no URL override. Change `mode` here (or replace this file) to switch. */
 window.UGYPILOT_CONFIG = {
+  "testMode": true,
   "price": {
     "mode": "standard",
     "standard": { "display": "$30", "amount": 30, "currency": "USD" },

@@ -74,7 +74,13 @@ Leave `DEV` at `"0"`. `DEV=1` puts the 6-digit sign-in code in the JSON response
 
 `MOCK_AI` and `MOCK_EMAIL` must stay `"0"` in production.
 
-### Email (required for sign-in)
+### Test mode (on for now)
+
+`TEST_MODE` is `"1"` in `wrangler.jsonc`. While it is `"1"`, `POST /api/auth/guest` creates a new user `guest-<id>@test.local` with an active membership and returns the same bearer session the email sign-in uses. Each call is a separate account. The site's `config.js` has `testMode: true`, so the pages call that endpoint instead of showing sign-in. Fair-use caps still apply per account. Guest creation is limited to 30 an hour per IP.
+
+To turn it off later: set `TEST_MODE` to `"0"`, set `testMode` to `false` in `config.js`, and deploy both. The guest route then returns 404. No new secret and no new migration.
+
+### Email (required for real sign-in)
 
 Sign-in sends a magic link and a 6-digit code. If no provider is configured, `POST /api/auth/start` returns **503** `email_unavailable` and the code is not included. The sign-in page says mail is not available yet.
 
