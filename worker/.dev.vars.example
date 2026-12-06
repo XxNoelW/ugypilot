@@ -1,0 +1,11 @@
+# Copy to worker/.dev.vars for local `npx wrangler dev`. Do not commit .dev.vars.
+# DEV=1 returns the sign-in code in the API response. Leave it 0 outside local tests.
+DEV=0
+MOCK_AI=1
+MOCK_EMAIL=1
+IP_HASH_SALT=replace-me
+# TURNSTILE_SECRET=
+# TURNSTILE_SITE_KEY=
+# EMAIL_HTTP_URL=
+# EMAIL_HTTP_TOKEN=
+# EMAIL_FROM=noreply@example.com
