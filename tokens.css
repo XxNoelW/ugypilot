@@ -1,0 +1,96 @@
+/* ÜgyPilot design tokens — EDUW Max. Light default; dark via [data-theme="dark"] or prefers-color-scheme. */
+@font-face{font-family:"Manrope";src:url("fonts/manrope-var.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-var.woff2") format("woff2");font-weight:200 800;font-style:normal;font-display:swap}
+@font-face{font-family:"Newsreader";src:url("fonts/newsreader-italic-var.woff2") format("woff2");font-weight:200 800;font-style:italic;font-display:swap}
+
+:root{
+  color-scheme:light;
+  /* Surfaces: warm off-white (plan #FAF8F4) with crisp white cards */
+  --up-bg:#faf8f4;
+  --up-surface:#ffffff;
+  --up-surface-2:#f4f1ea;
+  --up-sunken:#efeae0;
+  --up-border:#e6e1d6;
+  --up-border-strong:#cfc8b8;
+  --up-grid:#ebe6da;            /* decorative chart-grid lines */
+  --up-overlay:rgba(16,24,40,.52);
+
+  /* Ink */
+  --up-ink:#101828;
+  --up-ink-2:#475467;
+  --up-ink-3:#5d6677;
+
+  /* One accent: "pilot blue" (plan #2457F5) */
+  --up-accent:#2457f5;
+  --up-accent-hover:#1c45cc;
+  --up-accent-soft:#e8eeff;
+  --up-accent-ink:#1c45cc;
+  --up-on-accent:#ffffff;
+
+  /* Urgency ONLY: red / amber / green (always paired with text like "2 nap") */
+  --up-red:#c0261c;   --up-red-soft:#fdecea;   --up-red-ink:#a31d14;
+  --up-amber:#b45f06; --up-amber-soft:#fff1dc; --up-amber-ink:#7d4300;
+  --up-green:#1a7340; --up-green-soft:#e3f4ea; --up-green-ink:#14592f;
+  --up-amber-text:#9a5200;
+
+  /* Highlight in source documents */
+  --up-mark:#fff0a8; --up-mark-ink:#101828;
+
+  /* Type */
+  --up-font-body:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --up-font-display:"Newsreader",Georgia,"Times New Roman",serif;
+  --up-text-xs:.75rem; --up-text-sm:.875rem; --up-text-base:1rem; --up-text-lg:1.125rem;
+  --up-text-xl:1.375rem; --up-text-2xl:1.75rem; --up-text-3xl:2.25rem; --up-text-4xl:3rem;
+  --up-text-display:clamp(2.5rem,6.2vw + .4rem,4.75rem);
+  --up-scale:1;                 /* large-type option: set to 1.125 or 1.25 on <html> */
+
+  /* Spacing (4px base) */
+  --up-s-1:4px; --up-s-2:8px; --up-s-3:12px; --up-s-4:16px; --up-s-5:20px; --up-s-6:24px; --up-s-8:32px; --up-s-10:40px; --up-s-12:48px; --up-s-16:64px; --up-s-20:80px;
+
+  /* Radius: 16px cards (plan) */
+  --up-r-xs:6px; --up-r-sm:10px; --up-r-md:16px; --up-r-lg:24px; --up-r-pill:999px;
+
+  /* Shadows: cool, crisp */
+  --up-shadow-sm:0 1px 2px rgba(16,24,40,.06),0 0 0 1px rgba(16,24,40,.02);
+  --up-shadow-md:0 8px 24px -8px rgba(16,24,40,.16),0 2px 6px rgba(16,24,40,.05);
+  --up-shadow-lg:0 28px 64px -20px rgba(16,24,40,.34),0 6px 16px rgba(16,24,40,.08);
+  --up-focus:0 0 0 3px rgba(36,87,245,.4);
+
+  /* Layout */
+  --up-sidebar-w:248px; --up-content-max:1200px; --up-tabbar-h:68px; --up-list-w:400px;
+  --up-ease:cubic-bezier(.2,.7,.2,1); --up-t-fast:120ms; --up-t-base:220ms;
+}
+
+[data-theme="dark"]{
+  color-scheme:dark;
+  --up-bg:#0d1220; --up-surface:#151b2c; --up-surface-2:#1b2236; --up-sunken:#0a0e19;
+  --up-border:#252d44; --up-border-strong:#3a4565; --up-grid:#161d30; --up-overlay:rgba(0,0,0,.66);
+  --up-ink:#eef1f8; --up-ink-2:#b4bccd; --up-ink-3:#8a94aa;
+  --up-accent:#8aa6ff; --up-accent-hover:#a9bdff; --up-accent-soft:#1c2a52; --up-accent-ink:#a9bdff; --up-on-accent:#0b1330;
+  --up-red:#ff8f86; --up-red-soft:#40201f; --up-red-ink:#ff8f86;
+  --up-amber:#f2b45b; --up-amber-soft:#3d2e12; --up-amber-ink:#f2b45b; --up-amber-text:#f2b45b;
+  --up-green:#6fd39a; --up-green-soft:#17382a; --up-green-ink:#6fd39a;
+  --up-mark:#5b4d12; --up-mark-ink:#fff4c2;
+  --up-shadow-sm:0 1px 2px rgba(0,0,0,.5);
+  --up-shadow-md:0 10px 28px -10px rgba(0,0,0,.7);
+  --up-shadow-lg:0 32px 72px -18px rgba(0,0,0,.85);
+  --up-focus:0 0 0 3px rgba(138,166,255,.5);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --up-bg:#0d1220; --up-surface:#151b2c; --up-surface-2:#1b2236; --up-sunken:#0a0e19;
+    --up-border:#252d44; --up-border-strong:#3a4565; --up-grid:#161d30; --up-overlay:rgba(0,0,0,.66);
+    --up-ink:#eef1f8; --up-ink-2:#b4bccd; --up-ink-3:#8a94aa;
+    --up-accent:#8aa6ff; --up-accent-hover:#a9bdff; --up-accent-soft:#1c2a52; --up-accent-ink:#a9bdff; --up-on-accent:#0b1330;
+    --up-red:#ff8f86; --up-red-soft:#40201f; --up-red-ink:#ff8f86;
+    --up-amber:#f2b45b; --up-amber-soft:#3d2e12; --up-amber-ink:#f2b45b; --up-amber-text:#f2b45b;
+    --up-green:#6fd39a; --up-green-soft:#17382a; --up-green-ink:#6fd39a;
+    --up-mark:#5b4d12; --up-mark-ink:#fff4c2;
+    --up-shadow-sm:0 1px 2px rgba(0,0,0,.5);
+    --up-shadow-md:0 10px 28px -10px rgba(0,0,0,.7);
+    --up-shadow-lg:0 32px 72px -18px rgba(0,0,0,.85);
+    --up-focus:0 0 0 3px rgba(138,166,255,.5);
+  }
+}
+@media (prefers-reduced-motion:reduce){:root{--up-t-fast:0ms;--up-t-base:0ms}}

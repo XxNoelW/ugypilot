@@ -1,0 +1,54 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "ugypilot",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-06",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ugypilot",
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations",
+      "remote": false
+    }
+  ],
+  "r2_buckets": [
+    {
+      "binding": "FILES",
+      "bucket_name": "ugypilot-files",
+      "remote": false
+    }
+  ],
+  "ai": {
+    "binding": "AI",
+    "remote": false
+  },
+  "triggers": {
+    "crons": ["0 5 * * *"]
+  },
+  "vars": {
+    "APP_ORIGIN": "https://xxnoelw.github.io",
+    "DEV": "0",
+    "MOCK_AI": "0",
+    "MOCK_EMAIL": "0",
+    "AI_TEXT_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "AI_TEXT_MODEL_FAST": "@cf/meta/llama-3.1-8b-instruct-fast",
+    "AI_VISION_MODEL": "@cf/meta/llama-3.2-11b-vision-instruct",
+    "USAGE_CAP_ANALYSES": "150",
+    "USAGE_HARD_ANALYSES": "300",
+    "USAGE_CAP_QUESTIONS": "600",
+    "USAGE_HARD_QUESTIONS": "1200",
+    "USAGE_CAP_DRAFTS": "150",
+    "USAGE_HARD_DRAFTS": "300",
+    "EMAIL_FROM": "noreply@ugypilot.app",
+    "RP_ID": "xxnoelw.github.io",
+    "RP_NAME": "ÜgyPilot"
+  }
+}

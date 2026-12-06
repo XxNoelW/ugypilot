@@ -1,0 +1,9 @@
+node_modules/
+worker/node_modules/
+worker/.wrangler/
+.dev.vars
+worker/.dev.vars
+playwright-report/
+test-results/
+.DS_Store
+*.log

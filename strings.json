@@ -1,0 +1,2282 @@
+{
+ "a.lang": {
+  "en": "Language",
+  "hu": "Nyelv"
+ },
+ "a.nav": {
+  "en": "Main menu",
+  "hu": "Főmenü"
+ },
+ "a.src": {
+  "en": "Source in document",
+  "hu": "Forrás a dokumentumban"
+ },
+ "a.step": {
+  "en": "Done",
+  "hu": "Kész"
+ },
+ "a.theme": {
+  "en": "Switch theme",
+  "hu": "Téma váltása"
+ },
+ "a.track": {
+  "en": "Case progress",
+  "hu": "Az ügy állapota"
+ },
+ "a.urgent": {
+  "en": "urgent cases",
+  "hu": "sürgős ügy"
+ },
+ "ad.copied": {
+  "en": "Address copied.",
+  "hu": "Cím a vágólapra másolva."
+ },
+ "ad.eyebrow": {
+  "en": "New case",
+  "hu": "Új ügy"
+ },
+ "ad.file": {
+  "en": "Upload a file",
+  "hu": "Fájl feltöltése"
+ },
+ "ad.file.s": {
+  "en": "PDF or image",
+  "hu": "PDF vagy kép"
+ },
+ "ad.fwd": {
+  "en": "Forward by email",
+  "hu": "Továbbítsd e-mailben"
+ },
+ "ad.fwd.p": {
+  "en": "Forward the letter to this address and it becomes a case:",
+  "hu": "Küldd tovább a levelet erre a címre, és ügy lesz belőle:"
+ },
+ "ad.go": {
+  "en": "Analyse",
+  "hu": "Elemzés"
+ },
+ "ad.h1": {
+  "en": "What would you like to <em>add</em>?",
+  "hu": "Mit szeretnél <em>hozzáadni</em>?"
+ },
+ "ad.paste": {
+  "en": "Paste text",
+  "hu": "Szöveg beillesztése"
+ },
+ "ad.paste.l": {
+  "en": "Or paste the text here",
+  "hu": "Vagy másold ide a szöveget"
+ },
+ "ad.paste.ph": {
+  "en": "Paste the text of the letter, email or SMS…",
+  "hu": "Illeszd be a levél, e-mail vagy SMS szövegét…"
+ },
+ "ad.paste.s": {
+  "en": "Text from an email, SMS or message",
+  "hu": "E-mail, SMS vagy üzenet szövege"
+ },
+ "ad.photo": {
+  "en": "Take a photo",
+  "hu": "Fotó készítése"
+ },
+ "ad.photo.s": {
+  "en": "Hold your phone over the letter",
+  "hu": "Tartsd a telefont a levél fölé"
+ },
+ "ad.priv": {
+  "en": "The uploaded content is processed by an external AI provider. We do not train on it. <a href=\"privacy.html\">Details</a>",
+  "hu": "A feltöltött tartalmat külső AI-szolgáltató dolgozza fel. Nem tanítunk rajta. <a href=\"privacy.html\">Részletek</a>"
+ },
+ "ad.voice": {
+  "en": "Say it out loud",
+  "hu": "Elmondom"
+ },
+ "ad.voice.s": {
+  "en": "“My washing machine broke after 14 months”",
+  "hu": "„Elromlott a mosógépem 14 hónap után”"
+ },
+ "ad.voice.s2": {
+  "en": "Say it",
+  "hu": "Elmondom"
+ },
+ "ai.label": {
+  "en": "AI-generated",
+  "hu": "AI által készítve"
+ },
+ "an.ai": {
+  "en": "We work with artificial intelligence. The result is always labelled and verifiable against the original text.",
+  "hu": "Mesterséges intelligenciával dolgozunk. Az eredmény mindig jelölve lesz, és ellenőrizhető az eredeti szövegen."
+ },
+ "an.h": {
+  "en": "Reading your letter now…",
+  "hu": "Most olvassuk a levelet…"
+ },
+ "an.next": {
+  "hu": "Megnyitom az ügyet",
+  "en": "Open the case"
+ },
+ "an.p": {
+  "en": "Usually under a minute. Feel free to close the page, we'll notify you.",
+  "hu": "Általában egy percnél kevesebb. Közben nyugodtan zárd be az oldalt, értesítünk."
+ },
+ "an.s1": {
+  "en": "Text read",
+  "hu": "Szöveg kiolvasva"
+ },
+ "an.s2": {
+  "en": "Two models are reading",
+  "hu": "Két modell olvassa"
+ },
+ "an.s3": {
+  "en": "Checking dates and amounts with code",
+  "hu": "Dátumok és összegek ellenőrzése kóddal"
+ },
+ "an.s4": {
+  "en": "Summary and to-dos",
+  "hu": "Összefoglaló és teendők"
+ },
+ "as.a1": {
+  "en": "The warranty runs until <b>14 October 2027</b>: the purchase was on 14 October 2025 and the warranty period is 24 months.",
+  "hu": "A jótállás <b>2027. október 14-ig</b> tart: a vásárlás 2025. október 14-én volt, a jótállási idő 24 hónap."
+ },
+ "as.a2": {
+  "en": "So the current fault is covered. There is already a draft in your case.",
+  "hu": "A mostani hibára tehát jótállás vonatkozik. Az ügyedben már van is piszkozat."
+ },
+ "as.c1": {
+  "en": "Invoice: Brand Store Ltd.",
+  "hu": "Számla: Márkabolt Kft."
+ },
+ "as.c2": {
+  "en": "Warranty card",
+  "hu": "Jótállási jegy"
+ },
+ "as.code": {
+  "en": "The date was calculated by code.",
+  "hu": "A dátumot kód számolta ki."
+ },
+ "as.ctx": {
+  "en": "Searching in:",
+  "hu": "Ebben keresek:"
+ },
+ "as.ctx1": {
+  "en": "Whole vault and cases",
+  "hu": "Teljes tár és ügyek"
+ },
+ "as.disc": {
+  "en": "An artificial intelligence answers and can be wrong. Not legal advice. It only uses your own documents.",
+  "hu": "Mesterséges intelligencia válaszol, és tévedhet. Nem jogi tanács. Csak a saját dokumentumaidból dolgozik."
+ },
+ "as.eyebrow": {
+  "en": "Ask",
+  "hu": "Kérdezz"
+ },
+ "as.h1": {
+  "en": "Ask about your <em>cases</em>",
+  "hu": "Kérdezz az <em>ügyeidről</em>"
+ },
+ "as.ph": {
+  "en": "Type your question…",
+  "hu": "Írd le a kérdésed…"
+ },
+ "as.ph.a": {
+  "en": "Question",
+  "hu": "Kérdés"
+ },
+ "as.q": {
+  "en": "When does my washing machine warranty end?",
+  "hu": "Mikor jár le a mosógépem jótállása?"
+ },
+ "as.rm": {
+  "en": "Remove",
+  "hu": "Eltávolítás"
+ },
+ "as.s1": {
+  "en": "Which of my contracts expire this year?",
+  "hu": "Mely szerződéseim járnak le idén?"
+ },
+ "as.s2": {
+  "en": "How much do I pay for the mobile contract?",
+  "hu": "Mennyit fizettem a mobilszerződésre?"
+ },
+ "as.send": {
+  "en": "Send",
+  "hu": "Küldés"
+ },
+ "auth.eduw": {
+  "en": "One sign-in for all EDUW sites.",
+  "hu": "Egy belépés az összes EDUW oldalhoz."
+ },
+ "back.case": {
+  "en": "Back to the case",
+  "hu": "Vissza az ügyhöz"
+ },
+ "back.cases": {
+  "en": "Cases",
+  "hu": "Ügyek"
+ },
+ "back.demo": {
+  "en": "Another letter",
+  "hu": "Másik levél"
+ },
+ "bot.h": {
+  "en": "Bot check",
+  "hu": "Robotok elleni ellenőrzés"
+ },
+ "bot.ok": {
+  "en": "Passed",
+  "hu": "Sikeres"
+ },
+ "c.disc": {
+  "en": "Information, not legal advice. Always check the deadline on the original letter.",
+  "hu": "Tájékoztatás, nem jogi tanács. A határidőt mindig ellenőrizd az eredeti levélen."
+ },
+ "c.facts": {
+  "en": "What we found",
+  "hu": "Amit kiolvastunk"
+ },
+ "c.ignored": {
+  "en": "If you do nothing",
+  "hu": "Ha nem teszel semmit"
+ },
+ "c.steps": {
+  "en": "What to do",
+  "hu": "Teendők"
+ },
+ "c1.bd": {
+  "en": "days to the deadline",
+  "hu": "nap a határidőig"
+ },
+ "c1.bd2": {
+  "en": "Tuesday, 8 December",
+  "hu": "kedd, december 8."
+ },
+ "c1.code": {
+  "en": "The date was calculated by code.",
+  "hu": "A dátumot kód számolta ki."
+ },
+ "c1.date": {
+  "en": "8 Dec 2026 (Tuesday)",
+  "hu": "2026. dec. 8. (kedd)"
+ },
+ "c1.ded": {
+  "en": "deduction",
+  "hu": "levonás"
+ },
+ "c1.demand": {
+  "en": "State whether you accept the deduction.",
+  "hu": "Nyilatkozz, elfogadod-e a levonást."
+ },
+ "c1.ign": {
+  "en": "The landlord may treat the deduction as accepted.",
+  "hu": "A bérbeadó a levonást elfogadottnak tekintheti."
+ },
+ "c1.review": {
+  "en": "One item needs a check: take a look",
+  "hu": "Az egyik adat ellenőrzésre vár: nézd meg"
+ },
+ "c1.s1": {
+  "en": "Check the handover record",
+  "hu": "Nézd meg az átadás-átvételi jegyzőkönyvet"
+ },
+ "c1.s1s": {
+  "en": "You'll find it in the Vault: “Handover 2026-11-30”.",
+  "hu": "A Tárban megtalálod: „Átadás-átvétel 2026.11.30”."
+ },
+ "c1.s2": {
+  "en": "Decide whether you accept the 35,000 HUF deduction",
+  "hu": "Döntsd el, elfogadod-e a 35 000 Ft levonást"
+ },
+ "c1.s2s": {
+  "en": "Wear on paint may count as normal use.",
+  "hu": "A falfestés kopása szokásos használatnak számíthat."
+ },
+ "c1.s3": {
+  "en": "Send your reply to the landlord",
+  "hu": "Küldd el a választ a bérbeadónak"
+ },
+ "c1.s3l": {
+  "en": "Open",
+  "hu": "Megnyitás"
+ },
+ "c1.s3s": {
+  "en": "The draft is ready, review it.",
+  "hu": "A piszkozat kész, nézd át."
+ },
+ "c1.sender": {
+  "en": "Gábor Horváth",
+  "hu": "Horváth Gábor"
+ },
+ "c1.sum": {
+  "en": "The landlord will return the deposit within 30 days but wants to deduct 35,000 HUF for painting. You must say by Tuesday evening whether you accept.",
+  "hu": "A bérbeadó 30 napon belül visszafizeti a kauciót, de 35 000 Ft-ot levonna festésre. Kedd estig kell jeleznöd, elfogadod-e."
+ },
+ "c1.title": {
+  "en": "Landlord letter: deposit",
+  "hu": "Bérbeadó levele: kaució"
+ },
+ "c1.type": {
+  "en": "Rental matter: deposit",
+  "hu": "Bérleti ügy: kaució"
+ },
+ "c2.sender": {
+  "en": "Electricity provider",
+  "hu": "Áramszolgáltató"
+ },
+ "c2.title": {
+  "en": "Electricity bill: October",
+  "hu": "Villanyszámla: október"
+ },
+ "c3.sender": {
+  "en": "Brand Store Ltd.",
+  "hu": "Márkabolt Kft."
+ },
+ "c3.title": {
+  "en": "Washing machine: warranty claim",
+  "hu": "Mosógép: jótállási igény"
+ },
+ "c4.sender": {
+  "en": "Mobile provider",
+  "hu": "Mobilszolgáltató"
+ },
+ "c4.title": {
+  "en": "Mobile contract change",
+  "hu": "Mobilszerződés módosítása"
+ },
+ "c5.sender": {
+  "en": "Tax authority",
+  "hu": "NAV"
+ },
+ "c5.title": {
+  "en": "Tax office reconciliation notice",
+  "hu": "Adóhatósági egyeztető értesítés"
+ },
+ "c6.sender": {
+  "en": "Insurer",
+  "hu": "Biztosító"
+ },
+ "c6.title": {
+  "en": "Insurance claim",
+  "hu": "Biztosítói kárbejelentés"
+ },
+ "ce.h": {
+  "en": "No cases yet",
+  "hu": "Még nincs ügyed"
+ },
+ "ce.p": {
+  "en": "Every letter you add becomes a case: with a summary, a deadline and to-dos.",
+  "hu": "Minden hozzáadott levélből ügy lesz: összefoglalóval, határidővel és teendőkkel."
+ },
+ "cn.after": {
+  "en": "What happens next?",
+  "hu": "Mi történik utána?"
+ },
+ "cn.b": {
+  "en": "Your membership is cancelled. You can use it until 31 December 2026, then it becomes read-only.",
+  "hu": "A tagságod le van mondva. Még 2026. december 31-ig használhatod, utána csak olvasható marad."
+ },
+ "cn.e1": {
+  "en": "Everything works",
+  "hu": "Mindent használhatsz"
+ },
+ "cn.e2": {
+  "en": "Read-only mode: view and export your data",
+  "hu": "Csak olvasható mód: nézheted és exportálhatod az adataidat"
+ },
+ "cn.e3": {
+  "en": "Your data is deleted unless you export it",
+  "hu": "Az adataid törlődnek, ha nem exportálod őket"
+ },
+ "cn.keep": {
+  "en": "Take your data with you",
+  "hu": "Vidd magaddal az adataidat"
+ },
+ "cn.keep.p": {
+  "en": "The export includes your cases, documents and drafts.",
+  "hu": "Az export tartalmazza az ügyeidet, dokumentumaidat és piszkozataidat."
+ },
+ "cn.p": {
+  "en": "EDUW manages membership; here you only see its status.",
+  "hu": "A tagságot az EDUW kezeli, itt csak az állapotát látod."
+ },
+ "cn.status": {
+  "en": "Cancelled",
+  "hu": "Lemondva"
+ },
+ "cn.t1": {
+  "en": "Now",
+  "hu": "Most"
+ },
+ "cn.t2": {
+  "en": "31 December 2026",
+  "hu": "2026. december 31."
+ },
+ "cn.t3": {
+  "en": "+90 days",
+  "hu": "+90 nap"
+ },
+ "cn.until": {
+  "en": "Usable until",
+  "hu": "Eddig használhatod"
+ },
+ "cn.until.v": {
+  "en": "31 December 2026",
+  "hu": "2026. december 31."
+ },
+ "conf.hi": {
+  "en": "sure",
+  "hu": "biztos"
+ },
+ "conf.md": {
+  "en": "check it",
+  "hu": "ellenőrizd"
+ },
+ "cs.all": {
+  "en": "All",
+  "hu": "Mind"
+ },
+ "cs.eyebrow": {
+  "en": "Your cases",
+  "hu": "Ügyeid"
+ },
+ "cs.filter": {
+  "en": "Filter",
+  "hu": "Szűrő"
+ },
+ "cs.h1": {
+  "en": "Cases",
+  "hu": "Ügyek"
+ },
+ "cs.search": {
+  "en": "Search your cases…",
+  "hu": "Keresés az ügyek között…"
+ },
+ "cs.search.a": {
+  "en": "Search",
+  "hu": "Keresés"
+ },
+ "del.cancel": {
+  "en": "Cancel",
+  "hu": "Mégsem"
+ },
+ "del.h": {
+  "en": "Delete everything?",
+  "hu": "Biztosan törölsz mindent?"
+ },
+ "del.l": {
+  "en": "Type: DELETE",
+  "hu": "Írd be: TÖRLÉS"
+ },
+ "del.ok": {
+  "en": "Delete permanently",
+  "hu": "Végleges törlés"
+ },
+ "del.p": {
+  "en": "All your cases, documents and drafts will be permanently deleted. This cannot be undone. You can export them first.",
+  "hu": "Az összes ügyed, dokumentumod és piszkozatod véglegesen törlődik. Ezt nem lehet visszavonni. Előbb exportálhatod őket."
+ },
+ "dl.a": {
+  "en": "About membership",
+  "hu": "A tagságról"
+ },
+ "dl.b": {
+  "en": "Member sign-in",
+  "hu": "Belépés tagoknak"
+ },
+ "dl.h": {
+  "en": "You've used today's free try",
+  "hu": "Mára felhasználtad az ingyenes próbát"
+ },
+ "dl.p": {
+  "en": "We explain one letter a day without an account. You can try again tomorrow.",
+  "hu": "Naponta egy levelet magyarázunk el fiók nélkül. Holnap újra próbálkozhatsz."
+ },
+ "dm.ai": {
+  "en": "An artificial intelligence reads the text. The result is a help, not legal advice.",
+  "hu": "Egy mesterséges intelligencia olvassa a szöveget. Az eredmény segítség, nem jogi tanács."
+ },
+ "dm.eyebrow": {
+  "en": "Free demo",
+  "hu": "Ingyenes kipróbálás"
+ },
+ "dm.go": {
+  "en": "Explain it",
+  "hu": "Magyarázd el"
+ },
+ "dm.h1": {
+  "en": "Explain this <em>letter</em>",
+  "hu": "Magyarázd el ezt a <em>levelet</em>"
+ },
+ "dm.hint": {
+  "en": "Remove unnecessary personal data (name, address, ID) before pasting.",
+  "hu": "Töröld ki a felesleges személyes adatokat (név, cím, azonosító) beillesztés előtt."
+ },
+ "dm.label": {
+  "en": "Letter text",
+  "hu": "A levél szövege"
+ },
+ "dm.lead": {
+  "en": "Paste the letter text. No account needed, we explain one letter a day. We do not store the text.",
+  "hu": "Másold be a levél szövegét. Fiók nélkül, naponta egy levelet elmagyarázunk. A szöveget nem mentjük el."
+ },
+ "dm.left": {
+  "en": "You have 1 try left today.",
+  "hu": "Ma még 1 próbád van."
+ },
+ "dm.ph": {
+  "en": "Paste the letter text here…",
+  "hu": "Illeszd be ide a levél szövegét…"
+ },
+ "dm.r.date": {
+  "en": "11 Dec 2026 (Friday)",
+  "hu": "2026. dec. 11. (péntek)"
+ },
+ "dm.r.demand": {
+  "en": "Pay by the deadline, otherwise default interest applies.",
+  "hu": "Fizesd be az összeget határidőre, különben késedelmi kamatot számolnak fel."
+ },
+ "dm.r.facts": {
+  "en": "What we found",
+  "hu": "Amit kiolvastunk"
+ },
+ "dm.r.h": {
+  "en": "This is an electricity bill. It is due on <em>Friday</em>.",
+  "hu": "Ez egy villanyszámla. <em>Pénteken</em> jár le a határideje."
+ },
+ "dm.r.lock.a": {
+  "en": "About membership",
+  "hu": "A tagságról"
+ },
+ "dm.r.lock.b": {
+  "en": "Member sign-in",
+  "hu": "Belépés tagoknak"
+ },
+ "dm.r.lock.h": {
+  "en": "The rest is for members",
+  "hu": "A többi tagoknak szól"
+ },
+ "dm.r.lock.p": {
+  "en": "Saving the case, reminders and reply drafts are available to members.",
+  "hu": "Az ügy mentése, az emlékeztetők és a válasz-piszkozat tagoknak érhetők el."
+ },
+ "dm.r.note": {
+  "en": "Check against the original letter.",
+  "hu": "Ellenőrizd az eredeti levélen."
+ },
+ "dm.r.v1": {
+  "en": "Electricity provider",
+  "hu": "Áramszolgáltató"
+ },
+ "dm.sample": {
+  "en": "Dear Customer, we inform you that the electricity bill for October 2026 is 18,420 HUF, payable by 11 December 2026. Late payment will incur default interest.",
+  "hu": "Tisztelt Ügyfelünk! Tájékoztatjuk, hogy a 2026. október havi villamosenergia-számla 18 420 Ft összegű, befizetési határideje 2026. december 11. Késedelmes fizetés esetén késedelmi kamatot számítunk fel."
+ },
+ "dr.h": {
+  "en": "Drafts",
+  "hu": "Piszkozatok"
+ },
+ "dr.t1": {
+  "en": "Reply: disputing the deduction",
+  "hu": "Válasz: a levonás vitatása"
+ },
+ "dr.t1s": {
+  "en": "Polite tone · today 09:13",
+  "hu": "Udvarias hangnem · ma 09:13"
+ },
+ "due.days": {
+  "en": "{0} days",
+  "hu": "{0} nap"
+ },
+ "due.tomorrow": {
+  "en": "Tomorrow",
+  "hu": "Holnap"
+ },
+ "dv.h": {
+  "en": "Original letter",
+  "hu": "Eredeti levél"
+ },
+ "dv.photo": {
+  "en": "photo",
+  "hu": "fotó"
+ },
+ "dv.tip": {
+  "en": "Highlights and numbers match the summary.",
+  "hu": "A kiemelések és a számok az összefoglalóra mutatnak."
+ },
+ "er.cached": {
+  "en": "Last saved · today 09:12",
+  "hu": "Utoljára mentve · ma 09:12"
+ },
+ "er.h": {
+  "en": "We couldn't refresh today's overview.",
+  "hu": "Nem sikerült frissíteni a mai összképet."
+ },
+ "er.offline": {
+  "en": "offline",
+  "hu": "offline"
+ },
+ "er.p": {
+  "en": "No connection to the server. Your last saved cases are shown below but may not be up to date.",
+  "hu": "Nincs kapcsolat a szerverrel. Az utoljára mentett ügyeid alább láthatók, de lehet, hogy nem a legfrissebbek."
+ },
+ "er.retry": {
+  "en": "Try again",
+  "hu": "Újrapróbálom"
+ },
+ "ex.b": {
+  "en": "Your membership has ended. Your data is safe but read-only; you can export it.",
+  "hu": "A tagságod lejárt. Az adataid megvannak, de csak olvashatod és exportálhatod őket."
+ },
+ "ex.b.l": {
+  "en": "About membership",
+  "hu": "A tagságról"
+ },
+ "ex.export": {
+  "en": "Export my data",
+  "hu": "Adataim exportálása"
+ },
+ "ex.n": {
+  "en": "New analysis, reminders and reply drafts are unavailable while membership is inactive. Deadlines are no longer refreshed.",
+  "hu": "Új elemzés, emlékeztető és válaszpiszkozat nem érhető el, amíg a tagság nem aktív. A határidők nem frissülnek."
+ },
+ "f.amount": {
+  "en": "Amount",
+  "hu": "Összeg"
+ },
+ "f.demand": {
+  "en": "What do they want?",
+  "hu": "Mit kér?"
+ },
+ "f.due": {
+  "en": "Deadline",
+  "hu": "Határidő"
+ },
+ "f.landlord": {
+  "en": "landlord",
+  "hu": "bérbeadó"
+ },
+ "f.sender": {
+  "en": "Sender",
+  "hu": "Feladó"
+ },
+ "f.type": {
+  "en": "Type",
+  "hu": "Típus"
+ },
+ "faq.a1": {
+  "en": "No. ÜgyPilot is an information and drafting tool. For high-risk matters we explicitly say you should see a lawyer.",
+  "hu": "Nem. Az ÜgyPilot tájékoztató és fogalmazást segítő eszköz. Magas kockázatú ügyeknél kifejezetten jelezzük, hogy ügyvédhez kell fordulni."
+ },
+ "faq.a2": {
+  "en": "You, and the providers needed to process them. The privacy page lists which provider sees what. We do not train models on your data.",
+  "hu": "Te, és a feldolgozáshoz szükséges szolgáltatók. Az adatkezelési oldalon felsoroljuk, melyik szolgáltató mit lát. Az adataidon nem tanítunk modellt."
+ },
+ "faq.a3": {
+  "en": "That is why every claim shows its source and we ask you to confirm when unsure. Always compare deadlines and amounts with the original document.",
+  "hu": "Ezért mutatunk minden állítás mellett forrást, és kérünk megerősítést, ha bizonytalan. A határidőket és összegeket mindig vesd össze az eredeti dokumentummal."
+ },
+ "faq.a4": {
+  "en": "Read about membership on the Membership page. If you are already a member, sign in with an email link or a passkey.",
+  "hu": "A tagságról a Tagság oldalon olvashatsz. Ha már tag vagy, a belépési linkkel vagy azonosítókulccsal lépsz be."
+ },
+ "faq.h": {
+  "en": "Common questions",
+  "hu": "Gyakori kérdések"
+ },
+ "faq.q1": {
+  "en": "Is this legal advice?",
+  "hu": "Ez jogi tanács?"
+ },
+ "faq.q2": {
+  "en": "Who sees my letters?",
+  "hu": "Ki látja a leveleimet?"
+ },
+ "faq.q3": {
+  "en": "What if the AI is wrong?",
+  "hu": "Mi van, ha az AI téved?"
+ },
+ "faq.q4": {
+  "en": "How do I get access?",
+  "hu": "Hogyan férek hozzá?"
+ },
+ "foot.demo": {
+  "en": "Free demo",
+  "hu": "Ingyenes kipróbálás"
+ },
+ "foot.disclaimer": {
+  "en": "ÜgyPilot is an information and drafting tool, not a law firm. AI can make mistakes: always check dates and amounts against the original document.",
+  "hu": "Az ÜgyPilot tájékoztató és fogalmazást segítő eszköz, nem ügyvédi iroda. Az AI hibázhat: a határidőket és összegeket mindig ellenőrizd az eredeti dokumentumon."
+ },
+ "foot.eduw": {
+  "en": "Part of EDUW",
+  "hu": "Az EDUW része"
+ },
+ "foot.membership": {
+  "en": "Membership",
+  "hu": "Tagság"
+ },
+ "foot.privacy": {
+  "en": "Privacy",
+  "hu": "Adatkezelés"
+ },
+ "foot.signin": {
+  "en": "Sign in",
+  "hu": "Belépés"
+ },
+ "g.later": {
+  "en": "Later",
+  "hu": "Ráérsz"
+ },
+ "g.later.s": {
+  "en": "more than 10 days",
+  "hu": "10 napnál több"
+ },
+ "g.soon": {
+  "en": "Coming up",
+  "hu": "Közelgő"
+ },
+ "g.soon.s": {
+  "en": "4–10 days",
+  "hu": "4–10 nap"
+ },
+ "g.urgent": {
+  "en": "Urgent",
+  "hu": "Sürgős"
+ },
+ "g.urgent.s": {
+  "en": "within 3 days",
+  "hu": "3 napon belül"
+ },
+ "lk.a1": {
+  "en": "About membership",
+  "hu": "A tagságról"
+ },
+ "lk.a2": {
+  "en": "Sign in with another account",
+  "hu": "Belépés másik fiókkal"
+ },
+ "lk.f": {
+  "en": "You can try one letter a day for free, without an account.",
+  "hu": "Ingyenesen kipróbálhatod egy levéllel naponta, fiók nélkül."
+ },
+ "lk.f.l": {
+  "en": "Try it",
+  "hu": "Kipróbálom"
+ },
+ "lk.h": {
+  "en": "This page is for members only",
+  "hu": "Ez az oldal csak tagoknak érhető el"
+ },
+ "lk.p": {
+  "hu": "Ezzel a fiókkal ({0}) még nincs aktív tagságod, ezért az ügyeidet nem tudjuk megmutatni.",
+  "en": "This account ({0}) has no active membership yet, so we can't show your cases."
+ },
+ "loading": {
+  "en": "Loading…",
+  "hu": "Betöltés…"
+ },
+ "lp.cta1": {
+  "en": "Try it with one letter",
+  "hu": "Próbáld ki egy levéllel"
+ },
+ "lp.cta2": {
+  "en": "Member sign-in",
+  "hu": "Belépés tagoknak"
+ },
+ "lp.eyebrow": {
+  "en": "Official letters · bills · contracts",
+  "hu": "Hivatalos levelek · számlák · szerződések"
+ },
+ "lp.f1.h": {
+  "en": "Letter Lens",
+  "hu": "Levélértő"
+ },
+ "lp.f1.p": {
+  "en": "From photo to structured case: sender, type, amount, deadline, demand and risk.",
+  "hu": "Fotóból strukturált ügy: feladó, típus, összeg, határidő, követelés és kockázat."
+ },
+ "lp.f2.h": {
+  "en": "Deadline Guardian",
+  "hu": "Határidő-őr"
+ },
+ "lp.f2.p": {
+  "en": "Red, amber, green: see what is urgent at a glance, always with words too.",
+  "hu": "Piros, sárga, zöld: azonnal látod, mi sürgős, és mindig szöveggel is."
+ },
+ "lp.f3.h": {
+  "en": "Reply Studio",
+  "hu": "Válaszstúdió"
+ },
+ "lp.f3.p": {
+  "en": "Polite or firm tone, missing details highlighted, with legal background.",
+  "hu": "Udvarias vagy határozott hangnem, a hiányzó adatok kiemelve, jogi háttérrel."
+ },
+ "lp.f4.h": {
+  "en": "Vault",
+  "hu": "Tár"
+ },
+ "lp.f4.p": {
+  "en": "Contracts, warranties, insurance: searchable, with expiry reminders.",
+  "hu": "Szerződések, garanciák, biztosítások: kereshetően, lejárati emlékeztetővel."
+ },
+ "lp.f5.h": {
+  "en": "Ask about your cases",
+  "hu": "Kérdezz az ügyeidről"
+ },
+ "lp.f5.p": {
+  "en": "“When does my warranty end?” Answers with sources, from your own documents.",
+  "hu": "„Mikor jár le a garanciám?” Válasz forrásmegjelöléssel, a saját dokumentumaidból."
+ },
+ "lp.f6.h": {
+  "en": "Privacy",
+  "hu": "Adatvédelem"
+ },
+ "lp.f6.p": {
+  "en": "No training on your data. Export or delete everything in one tap.",
+  "hu": "Nincs tanítás az adataidon. Egy érintéssel exportálhatod vagy törölheted mindent."
+ },
+ "lp.feat.eyebrow": {
+  "en": "What's inside",
+  "hu": "Ami benne van"
+ },
+ "lp.feat.h": {
+  "en": "One place for all your <em>paperwork</em>",
+  "hu": "Egy hely az összes <em>ügyednek</em>"
+ },
+ "lp.h1": {
+  "en": "Understand the letter. <em>Before it expires.</em>",
+  "hu": "Értsd meg a levelet. <em>Mielőtt lejár.</em>"
+ },
+ "lp.how.eyebrow": {
+  "en": "How it works",
+  "hu": "Hogyan működik"
+ },
+ "lp.how.h": {
+  "en": "Four steps from letter to solved",
+  "hu": "Négy lépés a levéltől a megoldásig"
+ },
+ "lp.lead": {
+  "en": "ÜgyPilot explains official letters in plain language, calculates the deadlines and drafts the reply. You decide, we help.",
+  "hu": "Az ÜgyPilot egyszerű magyarsággal elmagyarázza a hivatalos leveleket, kiszámolja a határidőket, és megírja hozzájuk a választ. Te döntesz, mi segítünk."
+ },
+ "lp.m.eyebrow": {
+  "en": "Membership",
+  "hu": "Tagság"
+ },
+ "lp.m.h": {
+  "en": "Reply to the landlord by Tuesday",
+  "hu": "Kedd estig válaszolj a bérbeadónak"
+ },
+ "lp.m.link": {
+  "en": "Membership details",
+  "hu": "A tagság részletei"
+ },
+ "lp.m.n": {
+  "en": "Draft ready. Check it, then you send it.",
+  "hu": "Piszkozat kész. Ellenőrizd, majd te küldöd el."
+ },
+ "lp.m.p": {
+  "en": "ÜgyPilot is for members only. Read everything about membership here.",
+  "hu": "Az ÜgyPilot csak tagoknak szól. Itt mindent elolvashatsz a tagságról."
+ },
+ "lp.m.today": {
+  "en": "Today",
+  "hu": "Ma"
+ },
+ "lp.note": {
+  "en": "Free demo without an account, one letter a day. 18+ only.",
+  "hu": "Ingyenes kipróbálás fiók nélkül, naponta egy levél. 18 éven felülieknek."
+ },
+ "lp.s1.h": {
+  "en": "Add it",
+  "hu": "Add hozzá"
+ },
+ "lp.s1.p": {
+  "en": "Photo, PDF, pasted text or a forwarded email. Anytime, anywhere.",
+  "hu": "Fotó, PDF, bemásolt szöveg vagy továbbított e-mail. Bármikor, bárhonnan."
+ },
+ "lp.s2.h": {
+  "en": "Understand it",
+  "hu": "Értsd meg"
+ },
+ "lp.s2.p": {
+  "en": "A clear summary: who wrote, what they want, how much it is. Every claim points to the highlighted passage in the original.",
+  "hu": "Érthető összefoglaló: ki írt, mit kér, mennyi pénzről van szó. Minden állítás az eredeti szöveg kijelölt részére mutat."
+ },
+ "lp.s3.h": {
+  "en": "Never miss it",
+  "hu": "Ne késd le"
+ },
+ "lp.s3.p": {
+  "en": "Deadlines are calculated by code, not by the language model. Reminders 7, 3 and 1 days before, and on the day.",
+  "hu": "A határidőket kód számolja ki, nem a nyelvi modell. Emlékeztető 7, 3 és 1 nappal előtte, és aznap."
+ },
+ "lp.s4.h": {
+  "en": "Reply",
+  "hu": "Válaszolj"
+ },
+ "lp.s4.p": {
+  "en": "A ready letter draft that you review and edit. We never send anything for you.",
+  "hu": "Kész levélpiszkozat, amit átnézel és szerkesztesz. Semmit nem küldünk el helyetted."
+ },
+ "lp.t.eyebrow": {
+  "en": "Accuracy",
+  "hu": "Pontosság"
+ },
+ "lp.t.h": {
+  "en": "We don't guess. <em>Verifiable.</em>",
+  "hu": "Nem találgatunk. <em>Ellenőrizhető.</em>"
+ },
+ "lp.t1": {
+  "en": "Dates and amounts are found in the source text by code.",
+  "hu": "A dátumokat és összegeket kód keresi meg az eredeti szövegben."
+ },
+ "lp.t2": {
+  "en": "Two models read the letter; if they disagree we ask you to confirm.",
+  "hu": "Két modell olvassa a levelet; ha eltérnek, megkérünk, hogy erősítsd meg."
+ },
+ "lp.t3": {
+  "en": "All AI content is labelled and nothing goes out without your approval.",
+  "hu": "Minden AI-tartalom meg van jelölve, és semmi nem megy el a jóváhagyásod nélkül."
+ },
+ "lp.t4": {
+  "en": "For court, criminal or tax-audit matters we ask you to see a lawyer.",
+  "hu": "Bírósági, büntető vagy adóellenőrzési ügynél kérjük, fordulj ügyvédhez."
+ },
+ "lt.meta1": {
+  "en": "Gábor Horváth · 3 December 2026",
+  "hu": "Horváth Gábor · 2026. december 3."
+ },
+ "lt.meta2": {
+  "en": "1 page",
+  "hu": "1 oldal"
+ },
+ "lt.p0": {
+  "en": "Dear Tenant,",
+  "hu": "Tisztelt Bérlő!"
+ },
+ "lt.p1": {
+  "en": "I inform you that after the end of the lease I will return the deposit of <mark>240,000 HUF<sup>1</sup></mark> within 30 days of taking the flat back, minus the damage assessment.",
+  "hu": "Értesítem, hogy a lakásbérleti szerződés megszűnése után a <mark>240 000 Ft<sup>1</sup></mark> összegű kauciót a lakás átvételét követő 30 napon belül fizetem vissza, a kárfelmérés levonásával."
+ },
+ "lt.p2": {
+  "en": "Please let me know by <mark>8 December 2026<sup>2</sup></mark> whether you accept the deduction of <mark>35,000 HUF<sup>3</sup></mark> for repainting the walls.",
+  "hu": "Kérem, hogy <mark>2026. december 8-ig<sup>2</sup></mark> jelezze, elfogadja-e a <mark>35 000 Ft<sup>3</sup></mark> levonást a falfestés miatt."
+ },
+ "lt.p3": {
+  "en": "Kind regards,<br>Gábor Horváth",
+  "hu": "Üdvözlettel:<br>Horváth Gábor"
+ },
+ "mb.cmp.eyebrow": {
+  "en": "What you get",
+  "hu": "Mit érhetsz el"
+ },
+ "mb.cmp.f": {
+  "en": "Feature",
+  "hu": "Funkció"
+ },
+ "mb.cmp.free": {
+  "en": "Free demo",
+  "hu": "Ingyenes kipróbálás"
+ },
+ "mb.cmp.h": {
+  "en": "As a member and without",
+  "hu": "Tagként és tag nélkül"
+ },
+ "mb.cmp.mem": {
+  "en": "Member",
+  "hu": "Tag"
+ },
+ "mb.demo": {
+  "en": "Try the free demo",
+  "hu": "Ingyenes kipróbálás"
+ },
+ "mb.expiry": {
+  "en": "If membership ends your data stays: you can view and export it in read-only mode.",
+  "hu": "Ha a tagság lejár, az adataid megmaradnak: csak olvasható módban látod és exportálhatod őket."
+ },
+ "mb.eyebrow": {
+  "en": "Membership",
+  "hu": "Tagság"
+ },
+ "mb.h1": {
+  "en": "One membership. <em>All your paperwork.</em>",
+  "hu": "Egy tagság. <em>Minden ügyed.</em>"
+ },
+ "mb.info.h": {
+  "en": "This page is informational.",
+  "hu": "Ez az oldal tájékoztató."
+ },
+ "mb.info.p": {
+  "en": "EDUW gives official information about starting and managing membership; you cannot pay on ÜgyPilot pages.",
+  "hu": "A tagság indításáról és kezeléséről az EDUW ad hivatalos tájékoztatást, az ÜgyPilot oldalain nem lehet fizetni."
+ },
+ "mb.lead": {
+  "en": "ÜgyPilot is a members-only service. Here you can read what membership includes.",
+  "hu": "Az ÜgyPilot tagoknak szóló szolgáltatás. Itt azt olvashatod el, mit tartalmaz a tagság."
+ },
+ "mb.na": {
+  "en": "Nothing stored",
+  "hu": "Nincs mit"
+ },
+ "mb.no": {
+  "en": "No",
+  "hu": "Nem"
+ },
+ "mb.price.label": {
+  "en": "Monthly membership",
+  "hu": "Havi tagdíj"
+ },
+ "mb.price.note": {
+  "en": "The price is for information. Final terms are in EDUW's official information.",
+  "hu": "Az ár tájékoztató jellegű. A végleges feltételek az EDUW tájékoztatójában olvashatók."
+ },
+ "mb.r1": {
+  "en": "Explain a letter",
+  "hu": "Levél magyarázata"
+ },
+ "mb.r1a": {
+  "en": "1 per day, no account",
+  "hu": "Naponta 1, fiók nélkül"
+ },
+ "mb.r1b": {
+  "en": "Unlimited (fair use)",
+  "hu": "Korlátlan (tisztességes használat)"
+ },
+ "mb.r2": {
+  "en": "Save and track cases",
+  "hu": "Ügyek mentése és követése"
+ },
+ "mb.r3": {
+  "en": "Deadline reminders",
+  "hu": "Határidő-emlékeztetők"
+ },
+ "mb.r4": {
+  "en": "Reply Studio and Vault",
+  "hu": "Válaszstúdió és Tár"
+ },
+ "mb.r5": {
+  "en": "Export your data",
+  "hu": "Adataid exportálása"
+ },
+ "mb.signin": {
+  "en": "Already a member? Sign in",
+  "hu": "Már tag vagy? Belépés"
+ },
+ "mb.t1": {
+  "en": "Letter reading within fair-use limits",
+  "hu": "Korlátlan levélértés a tisztességes használat keretein belül"
+ },
+ "mb.t2": {
+  "en": "Deadline Guardian: reminders 7, 3 and 1 days before, and on the day",
+  "hu": "Határidő-őr: emlékeztetők 7, 3 és 1 nappal előtte, és aznap"
+ },
+ "mb.t3": {
+  "en": "Reply Studio: drafts with legal background",
+  "hu": "Válaszstúdió: piszkozatok jogi háttérrel"
+ },
+ "mb.t4": {
+  "en": "Vault with search and expiry reminders",
+  "hu": "Tár keresővel és lejárati emlékeztetővel"
+ },
+ "mb.t5": {
+  "en": "Ask about your cases, with sources",
+  "hu": "Kérdezz az ügyeidről, forrásmegjelöléssel"
+ },
+ "mb.t6": {
+  "en": "Export and delete anytime in one tap",
+  "hu": "Exportálás és törlés bármikor egy érintéssel"
+ },
+ "mb.yes": {
+  "en": "Yes",
+  "hu": "Igen"
+ },
+ "me.active": {
+  "en": "Active",
+  "hu": "Aktív"
+ },
+ "me.eyebrow": {
+  "en": "Your account",
+  "hu": "Fiókod"
+ },
+ "me.fair": {
+  "hu": "Tervezet, jogi átvizsgálásra vár. A tisztességes használat számai példák, nem véglegesek.",
+  "en": "Draft, pending legal review. These fair-use numbers are examples and are not final."
+ },
+ "me.h1": {
+  "en": "Me",
+  "hu": "Én"
+ },
+ "me.managed": {
+  "en": "Managed by",
+  "hu": "Kezelés"
+ },
+ "me.mem": {
+  "en": "Membership",
+  "hu": "Tagság"
+ },
+ "me.mem.l": {
+  "en": "About membership",
+  "hu": "A tagságról"
+ },
+ "me.mem.p": {
+  "en": "EDUW manages membership; here you only see its status.",
+  "hu": "A tagságot az EDUW kezeli, itt csak az állapotát látod."
+ },
+ "me.out": {
+  "en": "Sign out",
+  "hu": "Kijelentkezés"
+ },
+ "me.priv": {
+  "en": "Privacy",
+  "hu": "Adatvédelem"
+ },
+ "me.priv.s": {
+  "en": "Who sees what",
+  "hu": "Ki látja mit"
+ },
+ "me.set": {
+  "en": "Settings",
+  "hu": "Beállítások"
+ },
+ "me.set.s": {
+  "en": "Language, theme, reminders, data",
+  "hu": "Nyelv, téma, emlékeztetők, adatok"
+ },
+ "me.since": {
+  "en": "Member since",
+  "hu": "Tag ezóta"
+ },
+ "me.since.v": {
+  "en": "November 2026",
+  "hu": "2026. november"
+ },
+ "me.u1": {
+  "en": "Analysed documents",
+  "hu": "Elemzett dokumentumok"
+ },
+ "me.u2": {
+  "en": "Questions",
+  "hu": "Kérdések"
+ },
+ "me.u3": {
+  "en": "Storage",
+  "hu": "Tárhely"
+ },
+ "me.use": {
+  "en": "Usage this month",
+  "hu": "Használat ebben a hónapban"
+ },
+ "nav.add": {
+  "en": "Add",
+  "hu": "Hozzáadás"
+ },
+ "nav.ask": {
+  "en": "Ask",
+  "hu": "Kérdezz"
+ },
+ "nav.cases": {
+  "en": "Cases",
+  "hu": "Ügyek"
+ },
+ "nav.me": {
+  "en": "Me",
+  "hu": "Én"
+ },
+ "nav.today": {
+  "en": "Today",
+  "hu": "Ma"
+ },
+ "nav.vault": {
+  "en": "Vault",
+  "hu": "Tár"
+ },
+ "ob.ai": {
+  "en": "ÜgyPilot uses artificial intelligence. AI can make mistakes, so every claim shows its source and we never send anything for you.",
+  "hu": "az ÜgyPilot mesterséges intelligenciát használ. Az AI hibázhat, ezért minden állítás mellett forrást mutatunk, és semmit nem küldünk el helyetted."
+ },
+ "ob.ai.h": {
+  "en": "Before we start:",
+  "hu": "Mielőtt elkezdjük:"
+ },
+ "ob.h": {
+  "en": "Which letter have you been <em>putting off</em>?",
+  "hu": "Melyik levelet <em>halogatod</em>?"
+ },
+ "ob.p": {
+  "en": "Add that one. In a minute we'll tell you what it means and when you need to deal with it.",
+  "hu": "Add hozzá azt az egyet. Egy percen belül megmondjuk, mit jelent, és meddig kell vele foglalkoznod."
+ },
+ "ob.skip": {
+  "en": "Later, let me look around first",
+  "hu": "Később, először körülnézek"
+ },
+ "ob.step": {
+  "en": "Welcome to ÜgyPilot",
+  "hu": "Üdv az ÜgyPilotban"
+ },
+ "pn.demo": {
+  "en": "Try it",
+  "hu": "Próbáld ki"
+ },
+ "pn.how": {
+  "en": "How it works",
+  "hu": "Hogyan működik"
+ },
+ "pn.membership": {
+  "en": "Membership",
+  "hu": "Tagság"
+ },
+ "pn.privacy": {
+  "en": "Privacy",
+  "hu": "Adatvédelem"
+ },
+ "pn.signin": {
+  "en": "Sign in",
+  "hu": "Belépés"
+ },
+ "price.founding": {
+  "en": "Founding price",
+  "hu": "Alapító ár"
+ },
+ "price.per": {
+  "en": "/ month",
+  "hu": "/ hó"
+ },
+ "pv.ai.h": {
+  "en": "Artificial intelligence",
+  "hu": "Mesterséges intelligencia"
+ },
+ "pv.ai.p": {
+  "en": "ÜgyPilot uses artificial intelligence. We label every AI-made summary and draft and never send anything for you. ÜgyPilot is not a law firm.",
+  "hu": "Az ÜgyPilot mesterséges intelligenciát használ. Minden AI által készített összefoglalót és piszkozatot megjelölünk, és semmit nem küldünk el helyetted. Az ÜgyPilot nem ügyvédi iroda."
+ },
+ "pv.c1": {
+  "en": "No training",
+  "hu": "Nincs tanítás"
+ },
+ "pv.c1p": {
+  "en": "We do not train models on your content.",
+  "hu": "A tartalmaidon nem tanítunk modellt."
+ },
+ "pv.c2": {
+  "en": "One-tap export",
+  "hu": "Egy érintéses export"
+ },
+ "pv.c2p": {
+  "en": "Download all your data at any time.",
+  "hu": "Bármikor letöltheted az összes adatodat."
+ },
+ "pv.c3": {
+  "en": "One-tap delete",
+  "hu": "Egy érintéses törlés"
+ },
+ "pv.c3p": {
+  "en": "Uploads are deleted after 12 months by default unless you keep them.",
+  "hu": "A feltöltések alapból 12 hónap után törlődnek, hacsak meg nem tartod őket."
+ },
+ "pv.draft": {
+  "en": "Draft: fill in the final table after legal review and the data protection impact assessment.",
+  "hu": "Tervezet: a táblázat végleges tartalmát a jogi átvizsgálás és az adatvédelmi hatásvizsgálat után kell kitölteni."
+ },
+ "pv.eyebrow": {
+  "en": "Privacy",
+  "hu": "Adatvédelem"
+ },
+ "pv.h1": {
+  "en": "Who sees your <em>letters</em>?",
+  "hu": "Ki látja a <em>leveleidet</em>?"
+ },
+ "pv.lead": {
+  "en": "Your letters can contain personal data. Here we list every provider and show what it sees.",
+  "hu": "A leveleid személyes adatokat tartalmazhatnak. Itt minden szolgáltatót felsorolunk, és megmutatjuk, mit lát."
+ },
+ "pv.r1.a": {
+  "en": "AI models (2 providers)",
+  "hu": "AI-modellek (2 szolgáltató)"
+ },
+ "pv.r1.b": {
+  "en": "Reading the letter, summary, draft",
+  "hu": "A levél értelmezése, összefoglaló, piszkozat"
+ },
+ "pv.r1.c": {
+  "en": "Document text or image",
+  "hu": "A dokumentum szövege vagy képe"
+ },
+ "pv.r1.d": {
+  "en": "[to fill in]",
+  "hu": "[kitöltendő]"
+ },
+ "pv.r2.a": {
+  "en": "Storage and database",
+  "hu": "Tárhely és adatbázis"
+ },
+ "pv.r2.b": {
+  "en": "Storing files and cases, encrypted",
+  "hu": "Fájlok és ügyek tárolása, titkosítva"
+ },
+ "pv.r2.c": {
+  "en": "All uploaded content",
+  "hu": "Minden feltöltött tartalom"
+ },
+ "pv.r2.d": {
+  "en": "[to fill in]",
+  "hu": "[kitöltendő]"
+ },
+ "pv.r3.a": {
+  "en": "Email delivery",
+  "hu": "E-mail kézbesítés"
+ },
+ "pv.r3.b": {
+  "en": "Sign-in links, reminders",
+  "hu": "Belépési linkek, emlékeztetők"
+ },
+ "pv.r3.c": {
+  "en": "Email address, reminder text",
+  "hu": "E-mail-cím, emlékeztető szövege"
+ },
+ "pv.r3.d": {
+  "en": "[to fill in]",
+  "hu": "[kitöltendő]"
+ },
+ "pv.r4.a": {
+  "en": "Bot protection",
+  "hu": "Robotvédelem"
+ },
+ "pv.r4.b": {
+  "en": "Protecting the free demo",
+  "hu": "Az ingyenes kipróbálás védelme"
+ },
+ "pv.r4.c": {
+  "en": "Technical browser data",
+  "hu": "Technikai böngészőadatok"
+ },
+ "pv.r4.d": {
+  "en": "[to fill in]",
+  "hu": "[kitöltendő]"
+ },
+ "pv.th1": {
+  "en": "Provider",
+  "hu": "Szolgáltató"
+ },
+ "pv.th2": {
+  "en": "Purpose",
+  "hu": "Mire használjuk"
+ },
+ "pv.th3": {
+  "en": "What it sees",
+  "hu": "Mit lát"
+ },
+ "pv.th4": {
+  "en": "Where, how long",
+  "hu": "Hol, meddig"
+ },
+ "risk.lawyer": {
+  "en": "Lawyer advised",
+  "hu": "Ügyvéd ajánlott"
+ },
+ "rk.a1": {
+  "en": "Summary for a lawyer (PDF)",
+  "hu": "Összefoglaló ügyvédnek (PDF)"
+ },
+ "rk.a2": {
+  "en": "Set a reminder",
+  "hu": "Emlékeztető beállítása"
+ },
+ "rk.date": {
+  "en": "Wednesday, 9 December",
+  "hu": "szerda, december 9."
+ },
+ "rk.date2": {
+  "en": "9 Dec 2026",
+  "hu": "2026. dec. 9."
+ },
+ "rk.demand": {
+  "en": "Pay, or lodge an objection within the deadline.",
+  "hu": "Fizess, vagy emelj kifogást a határidőn belül."
+ },
+ "rk.draft": {
+  "en": "I still want a draft (not advised)",
+  "hu": "Piszkozatot mégis kérek (nem ajánlott)"
+ },
+ "rk.h": {
+  "en": "High-risk matter: we advise you to see a lawyer",
+  "hu": "Magas kockázatú ügy: javasoljuk, hogy ügyvédhez fordulj"
+ },
+ "rk.l1": {
+  "en": "I issue a payment order obliging you to pay <mark>86,500 HUF<sup>1</sup></mark> in principal. You may object to the order <mark>within 15 days<sup>2</sup></mark> of delivery.",
+  "hu": "Fizetési meghagyást bocsátok ki, melynek értelmében <mark>86 500 Ft<sup>1</sup></mark> tőke megfizetésére köteles. A meghagyás ellen a kézbesítéstől számított <mark>15 napon belül<sup>2</sup></mark> kifogással élhet."
+ },
+ "rk.meta": {
+  "en": "Notary's office · 4 December 2026",
+  "hu": "Közjegyzői iroda · 2026. december 4."
+ },
+ "rk.p": {
+  "en": "A payment order can be objected to within a short deadline; if that is missed it may become enforceable. We do not give legal advice on this and do not prepare an automatic reply.",
+  "hu": "A fizetési meghagyás ellen rövid határidőn belül kifogást lehet emelni; ha ez elmarad, végrehajtható lehet. Ilyen ügyben nem adunk jogi tanácsot, és nem készítünk automatikus választ."
+ },
+ "rk.s1": {
+  "en": "Keep the original letter and the envelope",
+  "hu": "Tartsd meg az eredeti levelet és a borítékot"
+ },
+ "rk.s1s": {
+  "en": "The delivery date may matter.",
+  "hu": "A kézbesítés dátuma számíthat."
+ },
+ "rk.s2": {
+  "en": "Book a lawyer's appointment this week",
+  "hu": "Foglalj időpontot ügyvédnél még ezen a héten"
+ },
+ "rk.s2s": {
+  "en": "Bring the summary with you.",
+  "hu": "Vidd magaddal az összefoglalót."
+ },
+ "rk.safe": {
+  "en": "While you look for a lawyer",
+  "hu": "Addig is, amíg ügyvédet keresel"
+ },
+ "rk.sender": {
+  "en": "Notary's office",
+  "hu": "Közjegyzői iroda"
+ },
+ "rk.t1": {
+  "hu": "Az összefoglaló letöltése elindult.",
+  "en": "The summary download has started."
+ },
+ "rk.t2": {
+  "en": "Reminder set.",
+  "hu": "Emlékeztető beállítva."
+ },
+ "rk.t3": {
+  "hu": "Magas kockázatú ügyben nem készítünk automatikus piszkozatot.",
+  "en": "We do not auto-draft a reply for a high-risk matter."
+ },
+ "rk.title": {
+  "en": "Payment order",
+  "hu": "Fizetési meghagyás"
+ },
+ "rk.title2": {
+  "en": "Payment order: 86,500 HUF",
+  "hu": "Fizetési meghagyás: 86 500 Ft"
+ },
+ "rk.type": {
+  "en": "Payment order",
+  "hu": "Fizetési meghagyás"
+ },
+ "rp.a": {
+  "en": "Edit the letter draft",
+  "hu": "Levélpiszkozat szerkesztése"
+ },
+ "rp.c1": {
+  "en": "Dates and amounts from the original letter, verified by code.",
+  "hu": "Dátumok és összegek az eredeti levélből, kóddal ellenőrizve."
+ },
+ "rp.c2": {
+  "en": "Legal background: curated knowledge base, source below.",
+  "hu": "Jogi háttér: kurált tudásbázis, a forrás alább."
+ },
+ "rp.c3": {
+  "en": "3 blue fields still need filling in.",
+  "hu": "3 kék mező még kitöltendő."
+ },
+ "rp.checks": {
+  "en": "What we checked",
+  "hu": "Mit ellenőriztünk"
+ },
+ "rp.cite": {
+  "en": "Civil code rental rules (example)",
+  "hu": "Ptk. bérleti szabályok (példa)"
+ },
+ "rp.copied": {
+  "en": "Draft copied to clipboard.",
+  "hu": "Piszkozat a vágólapra másolva."
+ },
+ "rp.copy": {
+  "en": "Copy",
+  "hu": "Másolás"
+ },
+ "rp.dl": {
+  "hu": "A piszkozat letöltése elindult.",
+  "en": "The draft download has started."
+ },
+ "rp.dl.b": {
+  "en": "Download",
+  "hu": "Letöltés"
+ },
+ "rp.due": {
+  "en": "Send by Tuesday evening",
+  "hu": "Küldd el kedd estig"
+ },
+ "rp.eyebrow": {
+  "en": "Reply Studio",
+  "hu": "Válaszstúdió"
+ },
+ "rp.fb": {
+  "en": "Thanks, reported.",
+  "hu": "Köszönjük, jelentettük."
+ },
+ "rp.h1": {
+  "en": "Reply to the <em>landlord</em>",
+  "hu": "Válasz a <em>bérbeadónak</em>"
+ },
+ "rp.mail": {
+  "en": "Open in mail app",
+  "hu": "Megnyitás levelezőben"
+ },
+ "rp.marked": {
+  "en": "Case status set to Sent.",
+  "hu": "Az ügy állapota: Elküldve."
+ },
+ "rp.n1": {
+  "en": "An artificial intelligence wrote this draft. Review it, fill in the blue fields, then send it yourself. We send nothing.",
+  "hu": "Ezt a piszkozatot mesterséges intelligencia írta. Nézd át, töltsd ki a kék mezőket, majd te küldd el. Mi nem küldünk el semmit."
+ },
+ "rp.p0": {
+  "en": "Dear Mr Horváth,",
+  "hu": "Tisztelt Horváth Gábor!"
+ },
+ "rp.p1": {
+  "en": "Thank you for your letter. Regarding the return of the deposit, I do not accept the deduction of <span class=\"ph\">35,000 HUF</span>, because <span class=\"ph\">according to the handover record the wear on the paint counts as normal use</span>.",
+  "hu": "Köszönöm levelét. A kaució visszafizetésével kapcsolatban jelzem, hogy a <span class=\"ph\">35 000 Ft</span> összegű levonást nem fogadom el, mert <span class=\"ph\">az átadás-átvételi jegyzőkönyv szerint a falfestés kopása szokásos használatnak minősül</span>."
+ },
+ "rp.p2": {
+  "en": "Please transfer the full <span class=\"ph\">240,000 HUF</span> to account <span class=\"ph\">bank account number</span> by <span class=\"ph\">31 December 2026</span>.",
+  "hu": "Kérem, hogy a teljes <span class=\"ph\">240 000 Ft</span> összeget a(z) <span class=\"ph\">bankszámlaszám</span> számlára <span class=\"ph\">2026. december 31-ig</span> utalja vissza."
+ },
+ "rp.p3": {
+  "hu": "Üdvözlettel:<br>{0}",
+  "en": "Kind regards,<br>{0}"
+ },
+ "rp.regen": {
+  "en": "Rewrite in this tone",
+  "hu": "Újraírás ezzel a hangnemmel"
+ },
+ "rp.report": {
+  "en": "Wrong or inappropriate? Report it",
+  "hu": "Hibás vagy nem megfelelő? Jelentem"
+ },
+ "rp.sent": {
+  "en": "I sent it",
+  "hu": "Elküldtem"
+ },
+ "rp.t.firm": {
+  "en": "Firm",
+  "hu": "Határozott"
+ },
+ "rp.t.polite": {
+  "en": "Polite",
+  "hu": "Udvarias"
+ },
+ "rp.t.short": {
+  "en": "Short",
+  "hu": "Rövid"
+ },
+ "rp.tone": {
+  "en": "Tone",
+  "hu": "Hangnem"
+ },
+ "rv.eyebrow": {
+  "en": "Confirmation needed",
+  "hu": "Megerősítés kell"
+ },
+ "rv.h1": {
+  "en": "Which is the <em>right deadline</em>?",
+  "hu": "Melyik a <em>helyes határidő</em>?"
+ },
+ "rv.l": {
+  "en": "… Please let me know by <mark class=\"sel\">8 December 2026<sup>2</sup></mark> whether you accept the deduction …",
+  "hu": "… Kérem, hogy <mark class=\"sel\">2026. december 8-ig<sup>2</sup></mark> jelezze, elfogadja-e a levonást …"
+ },
+ "rv.o1": {
+  "en": "8 December 2026 (Tuesday)",
+  "hu": "2026. december 8. (kedd)"
+ },
+ "rv.o1s": {
+  "en": "First reading. Appears in the letter text.",
+  "hu": "Az első olvasat. A levél szövegében szerepel."
+ },
+ "rv.o2": {
+  "en": "18 December 2026 (Friday)",
+  "hu": "2026. december 18. (péntek)"
+ },
+ "rv.o2s": {
+  "en": "Second reading: the “1” may be a print blur.",
+  "hu": "A második olvasat: az „1” lehet, hogy nyomdahiba."
+ },
+ "rv.o3": {
+  "en": "Another date",
+  "hu": "Más dátum"
+ },
+ "rv.o3s": {
+  "en": "I'll enter it myself.",
+  "hu": "Beírom magam."
+ },
+ "rv.ok": {
+  "en": "Confirm",
+  "hu": "Megerősítem"
+ },
+ "rv.p": {
+  "en": "Our two readings disagree. Look at the highlighted part of the letter and choose the correct one.",
+  "hu": "A két olvasatunk eltér. Nézd meg a kijelölt részt a levélben, és válaszd ki a helyeset."
+ },
+ "rv.skip": {
+  "en": "Later",
+  "hu": "Később"
+ },
+ "se.a": {
+  "en": "Request a new link",
+  "hu": "Új link kérése"
+ },
+ "se.h": {
+  "en": "This sign-in link has expired",
+  "hu": "A belépési link lejárt"
+ },
+ "se.p": {
+  "en": "Links are valid for 15 minutes and work once. Request a new one.",
+  "hu": "A linkek 15 percig érvényesek, és csak egyszer használhatók. Kérj egy újat."
+ },
+ "set.addpk": {
+  "en": "Add a passkey",
+  "hu": "Azonosítókulcs hozzáadása"
+ },
+ "set.brief": {
+  "en": "Daily briefing time",
+  "hu": "Napi összkép ideje"
+ },
+ "set.data": {
+  "en": "Your data",
+  "hu": "Adataid"
+ },
+ "set.data.p": {
+  "en": "Uploads are deleted after 12 months by default unless you keep them. We don't train models on your data.",
+  "hu": "A feltöltések alapból 12 hónap után törlődnek, hacsak meg nem tartod őket. Az adataidon nem tanítunk modellt."
+ },
+ "set.del": {
+  "en": "Delete everything",
+  "hu": "Mindent törlök"
+ },
+ "set.exp": {
+  "hu": "Az export elindult.",
+  "en": "Export started."
+ },
+ "set.export": {
+  "en": "Export all my data",
+  "hu": "Minden adatom exportálása"
+ },
+ "set.eyebrow": {
+  "en": "Settings",
+  "hu": "Beállítások"
+ },
+ "set.h1": {
+  "en": "Settings",
+  "hu": "Beállítások"
+ },
+ "set.lang": {
+  "en": "Language",
+  "hu": "Nyelv"
+ },
+ "set.look": {
+  "en": "Appearance",
+  "hu": "Megjelenés"
+ },
+ "set.mail": {
+  "en": "Email reminders",
+  "hu": "E-mail emlékeztető"
+ },
+ "set.mail.link": {
+  "en": "Email sign-in link",
+  "hu": "E-mail belépési link"
+ },
+ "set.mail.s": {
+  "en": "A fallback if push doesn't arrive.",
+  "hu": "Tartalék, ha a push nem érkezik meg."
+ },
+ "set.pk": {
+  "en": "Phone passkey",
+  "hu": "Telefon azonosítókulcsa"
+ },
+ "set.pk.s": {
+  "en": "Added 20 November 2026",
+  "hu": "Hozzáadva 2026. november 20."
+ },
+ "set.push": {
+  "en": "Push notifications",
+  "hu": "Push értesítés"
+ },
+ "set.push.s": {
+  "en": "Deadlines and the daily briefing on your phone.",
+  "hu": "Határidők és napi összkép a telefonodon."
+ },
+ "set.rem": {
+  "en": "Reminders",
+  "hu": "Emlékeztetők"
+ },
+ "set.rm": {
+  "en": "Remove",
+  "hu": "Eltávolít"
+ },
+ "set.signin": {
+  "en": "Sign-in methods",
+  "hu": "Belépési módok"
+ },
+ "set.th.d": {
+  "en": "Dark",
+  "hu": "Sötét"
+ },
+ "set.th.l": {
+  "en": "Light",
+  "hu": "Világos"
+ },
+ "set.th.sys": {
+  "en": "System",
+  "hu": "Rendszer"
+ },
+ "set.theme": {
+  "en": "Theme",
+  "hu": "Téma"
+ },
+ "set.type": {
+  "en": "Text size",
+  "hu": "Betűméret"
+ },
+ "set.type.s": {
+  "en": "Larger text across the app.",
+  "hu": "Nagyobb szöveg az egész appban."
+ },
+ "set.w0": {
+  "en": "On the day",
+  "hu": "Aznap"
+ },
+ "set.w1": {
+  "en": "1 day",
+  "hu": "1 nap"
+ },
+ "set.w3": {
+  "en": "3 days",
+  "hu": "3 nap"
+ },
+ "set.w7": {
+  "en": "7 days",
+  "hu": "7 nap"
+ },
+ "set.when": {
+  "en": "When should we remind you?",
+  "hu": "Mikor szóljunk?"
+ },
+ "si.age": {
+  "en": "I am 18 or older.",
+  "hu": "Elmúltam 18 éves."
+ },
+ "si.email": {
+  "en": "Email address",
+  "hu": "E-mail-cím"
+ },
+ "si.email.ph": {
+  "en": "you@example.com",
+  "hu": "te@pelda.hu"
+ },
+ "si.h": {
+  "en": "Sign in",
+  "hu": "Belépés"
+ },
+ "si.note": {
+  "en": "We create your account on first sign-in. Content needs an active membership. <a href=\"membership.html\">Learn more</a>.",
+  "hu": "Első belépéskor fiókot hozunk létre. A tartalom eléréséhez aktív tagság kell. <a href=\"membership.html\">Tudj meg többet</a>."
+ },
+ "si.or": {
+  "en": "or",
+  "hu": "vagy"
+ },
+ "si.p": {
+  "en": "No password: we email you a link, or use your passkey.",
+  "hu": "Jelszó nélkül: e-mailben küldünk egy linket, vagy használd az azonosítókulcsodat."
+ },
+ "si.passkey": {
+  "en": "Sign in with a passkey",
+  "hu": "Belépés azonosítókulccsal"
+ },
+ "si.passkey.t": {
+  "hu": "Az azonosítókulcs nem elérhető ezen az eszközön, vagy még nincs hozzáadva.",
+  "en": "Passkeys are not available on this device, or none has been added yet."
+ },
+ "si.send": {
+  "en": "Email me a sign-in link",
+  "hu": "Belépési link küldése"
+ },
+ "ss.change": {
+  "en": "Use a different email",
+  "hu": "Másik e-mail-címet használok"
+ },
+ "ss.code": {
+  "en": "Or enter the 6-digit code",
+  "hu": "Vagy írd be a 6 jegyű kódot"
+ },
+ "ss.code.a": {
+  "en": "6-digit code",
+  "hu": "6 jegyű kód"
+ },
+ "ss.go": {
+  "en": "Sign in",
+  "hu": "Belépés"
+ },
+ "ss.h": {
+  "en": "Check your inbox",
+  "hu": "Nézd meg a postaládád"
+ },
+ "ss.p": {
+  "hu": "Belépési linket küldtünk a <b>{0}</b> címre. A link 15 percig érvényes.",
+  "en": "We sent a sign-in link to <b>{0}</b>. The link is valid for 15 minutes."
+ },
+ "ss.resend": {
+  "en": "Didn't arrive? Resend in 30 s.",
+  "hu": "Nem jött meg? Újraküldés 30 mp múlva."
+ },
+ "ss.toast": {
+  "hu": "Belépés folyamatban.",
+  "en": "Signing in."
+ },
+ "st.done": {
+  "en": "done",
+  "hu": "kész"
+ },
+ "st.drafted": {
+  "en": "Drafted",
+  "hu": "Piszkozat"
+ },
+ "st.open": {
+  "en": "Open",
+  "hu": "Nyitott"
+ },
+ "st.sent": {
+  "en": "Sent",
+  "hu": "Elküldve"
+ },
+ "st.solved": {
+  "en": "Solved",
+  "hu": "Lezárva"
+ },
+ "t.add": {
+  "en": "Add · ÜgyPilot",
+  "hu": "Hozzáadás · ÜgyPilot"
+ },
+ "t.analyzing": {
+  "en": "Analysing · ÜgyPilot",
+  "hu": "Elemzés · ÜgyPilot"
+ },
+ "t.ask": {
+  "en": "Ask · ÜgyPilot",
+  "hu": "Kérdezz · ÜgyPilot"
+ },
+ "t.cancelled": {
+  "en": "Membership cancelled · ÜgyPilot",
+  "hu": "Tagság lemondva · ÜgyPilot"
+ },
+ "t.case": {
+  "en": "Case · ÜgyPilot",
+  "hu": "Ügy · ÜgyPilot"
+ },
+ "t.caserisk": {
+  "en": "Case: high risk · ÜgyPilot",
+  "hu": "Ügy: magas kockázat · ÜgyPilot"
+ },
+ "t.cases": {
+  "en": "Cases · ÜgyPilot",
+  "hu": "Ügyek · ÜgyPilot"
+ },
+ "t.casesempty": {
+  "en": "Cases: empty · ÜgyPilot",
+  "hu": "Ügyek: üres · ÜgyPilot"
+ },
+ "t.demo": {
+  "en": "Try it · ÜgyPilot",
+  "hu": "Próbáld ki · ÜgyPilot"
+ },
+ "t.demolimit": {
+  "en": "Used up for today · ÜgyPilot",
+  "hu": "Mára elfogyott · ÜgyPilot"
+ },
+ "t.demoresult": {
+  "en": "Result · ÜgyPilot",
+  "hu": "Eredmény · ÜgyPilot"
+ },
+ "t.expired": {
+  "en": "Membership ended · ÜgyPilot",
+  "hu": "Lejárt tagság · ÜgyPilot"
+ },
+ "t.landing": {
+  "en": "ÜgyPilot · ÜgyPilot",
+  "hu": "ÜgyPilot · ÜgyPilot"
+ },
+ "t.locked": {
+  "en": "Members only · ÜgyPilot",
+  "hu": "Csak tagoknak · ÜgyPilot"
+ },
+ "t.me": {
+  "en": "Me · ÜgyPilot",
+  "hu": "Én · ÜgyPilot"
+ },
+ "t.membership": {
+  "en": "Membership · ÜgyPilot",
+  "hu": "Tagság · ÜgyPilot"
+ },
+ "t.onboarding": {
+  "en": "Welcome · ÜgyPilot",
+  "hu": "Üdvözlünk · ÜgyPilot"
+ },
+ "t.privacy": {
+  "en": "Privacy · ÜgyPilot",
+  "hu": "Adatvédelem · ÜgyPilot"
+ },
+ "t.reply": {
+  "en": "Reply Studio · ÜgyPilot",
+  "hu": "Válaszstúdió · ÜgyPilot"
+ },
+ "t.review": {
+  "en": "Confirm · ÜgyPilot",
+  "hu": "Megerősítés · ÜgyPilot"
+ },
+ "t.settings": {
+  "en": "Settings · ÜgyPilot",
+  "hu": "Beállítások · ÜgyPilot"
+ },
+ "t.signin": {
+  "en": "Sign in · ÜgyPilot",
+  "hu": "Belépés · ÜgyPilot"
+ },
+ "t.signinerr": {
+  "en": "Link problem · ÜgyPilot",
+  "hu": "Hibás link · ÜgyPilot"
+ },
+ "t.signinsent": {
+  "en": "Link sent · ÜgyPilot",
+  "hu": "Link elküldve · ÜgyPilot"
+ },
+ "t.today": {
+  "en": "Today · ÜgyPilot",
+  "hu": "Ma · ÜgyPilot"
+ },
+ "t.todayempty": {
+  "en": "Today: empty · ÜgyPilot",
+  "hu": "Ma: üres · ÜgyPilot"
+ },
+ "t.todayerror": {
+  "en": "Today: error · ÜgyPilot",
+  "hu": "Ma: hiba · ÜgyPilot"
+ },
+ "t.todayloading": {
+  "en": "Today: loading · ÜgyPilot",
+  "hu": "Ma: betöltés · ÜgyPilot"
+ },
+ "t.vault": {
+  "en": "Vault · ÜgyPilot",
+  "hu": "Tár · ÜgyPilot"
+ },
+ "t.vaultempty": {
+  "en": "Vault: empty · ÜgyPilot",
+  "hu": "Tár: üres · ÜgyPilot"
+ },
+ "td.all": {
+  "en": "All 6 cases",
+  "hu": "Mind a 6 ügy"
+ },
+ "td.cta1": {
+  "en": "Open the draft",
+  "hu": "Piszkozat megnyitása"
+ },
+ "td.cta2": {
+  "en": "The other case",
+  "hu": "A másik ügy"
+ },
+ "td.date": {
+  "en": "Sunday, 6 December",
+  "hu": "Vasárnap, december 6."
+ },
+ "td.h1": {
+  "en": "Two things are worth <em>your attention</em> now.",
+  "hu": "Két dolgot érdemes <em>most</em> megnézned."
+ },
+ "td.month": {
+  "en": "December",
+  "hu": "december"
+ },
+ "td.p": {
+  "en": "Reply to the landlord by Tuesday evening: the draft is ready. A payment-order deadline expires on Wednesday; we suggest seeing a lawyer for that.",
+  "hu": "Kedd estig válaszolj a bérbeadónak: a piszkozat kész. Szerdán lejár egy fizetésimeghagyás-határidő, ehhez ügyvédi segítséget javaslunk."
+ },
+ "td.quick": {
+  "en": "Quick add",
+  "hu": "Gyors hozzáadás"
+ },
+ "td.verify": {
+  "en": "Always compare deadlines with the original document.",
+  "hu": "A határidőket mindig vesd össze az eredeti dokumentummal."
+ },
+ "td.week": {
+  "en": "This week",
+  "hu": "A héten"
+ },
+ "te.h1": {
+  "en": "All clear. <em>Nothing</em> to do today.",
+  "hu": "Minden rendben. <em>Ma nincs</em> teendőd."
+ },
+ "te.h2": {
+  "en": "Add the letter you've been avoiding",
+  "hu": "Add hozzá azt a levelet, amit eddig kerültél"
+ },
+ "te.p": {
+  "en": "No upcoming deadlines. Add your first letter and we will keep watch for you.",
+  "hu": "Nincs közelgő határidő. Add hozzá az első levelet, és mi figyeljük helyetted."
+ },
+ "te.p2": {
+  "en": "In a minute we'll tell you what it means and when you need to act.",
+  "hu": "Egy percen belül megmondjuk, mit jelent, és meddig kell vele foglalkoznod."
+ },
+ "tl.e1": {
+  "en": "Letter added",
+  "hu": "Levél hozzáadva"
+ },
+ "tl.e2": {
+  "en": "Details extracted, read by two models",
+  "hu": "Adatok kinyerve, két modell olvasta"
+ },
+ "tl.e3": {
+  "en": "Reminders set",
+  "hu": "Emlékeztetők beállítva"
+ },
+ "tl.e4": {
+  "en": "Reminder: due tomorrow",
+  "hu": "Emlékeztető: holnap lejár"
+ },
+ "tl.h": {
+  "en": "Timeline",
+  "hu": "Történet"
+ },
+ "tl.t1": {
+  "en": "Today 09:12",
+  "hu": "Ma 09:12"
+ },
+ "tl.t2": {
+  "en": "Today 09:12",
+  "hu": "Ma 09:12"
+ },
+ "tl.t3": {
+  "en": "Today 09:13",
+  "hu": "Ma 09:13"
+ },
+ "tl.t4": {
+  "en": "Monday",
+  "hu": "Hétfő"
+ },
+ "usage.docs": {
+  "en": "This month",
+  "hu": "Ebben a hónapban"
+ },
+ "v1.m": {
+  "en": "warranty · ends 14 Oct 2027",
+  "hu": "jótállás · lejár 2027. okt. 14."
+ },
+ "v2.m": {
+  "en": "anniversary 15 Dec 2026",
+  "hu": "évforduló 2026. dec. 15."
+ },
+ "v3.m": {
+  "en": "commitment ends 2 May 2027",
+  "hu": "hűségidő vége 2027. máj. 2."
+ },
+ "v4.m": {
+  "en": "ended 30 Nov 2026",
+  "hu": "lejárt 2026. nov. 30."
+ },
+ "v5.m": {
+  "en": "bill · paid",
+  "hu": "számla · kifizetve"
+ },
+ "v6.m": {
+  "en": "expired 1 Nov 2026",
+  "hu": "lejárt 2026. nov. 1."
+ },
+ "vd.v1": {
+  "en": "312 days",
+  "hu": "312 nap"
+ },
+ "vd.v2": {
+  "en": "9 days",
+  "hu": "9 nap"
+ },
+ "vd.v3": {
+  "en": "147 days",
+  "hu": "147 nap"
+ },
+ "vd.v4": {
+  "en": "ended",
+  "hu": "lezárult"
+ },
+ "vd.v5": {
+  "en": "paid",
+  "hu": "kifizetve"
+ },
+ "vd.v6": {
+  "en": "expired",
+  "hu": "lejárt"
+ },
+ "ve.h": {
+  "en": "Your vault is empty",
+  "hu": "A Tár még üres"
+ },
+ "ve.p": {
+  "en": "Save your contracts and warranty cards here. We'll warn you before they expire.",
+  "hu": "Mentsd ide a szerződéseidet és jótállási jegyeidet. Lejárat előtt szólunk."
+ },
+ "vl.add": {
+  "en": "Save a document",
+  "hu": "Dokumentum mentése"
+ },
+ "vl.all": {
+  "en": "All",
+  "hu": "Mind"
+ },
+ "vl.c1": {
+  "en": "Contract",
+  "hu": "Szerződés"
+ },
+ "vl.c2": {
+  "en": "Warranty",
+  "hu": "Jótállás"
+ },
+ "vl.c3": {
+  "en": "Insurance",
+  "hu": "Biztosítás"
+ },
+ "vl.c4": {
+  "en": "Bill",
+  "hu": "Számla"
+ },
+ "vl.eyebrow": {
+  "en": "Document vault",
+  "hu": "Dokumentumtár"
+ },
+ "vl.h1": {
+  "en": "Vault",
+  "hu": "Tár"
+ },
+ "vl.search": {
+  "en": "Search: “warranty”, “insurance”…",
+  "hu": "Keresés: „jótállás”, „biztosítás”…"
+ },
+ "vl.soon": {
+  "en": "1 document expires within 10 days.",
+  "hu": "1 dokumentum 10 napon belül lejár."
+ },
+ "vt.v1": {
+  "en": "Washing machine: warranty card",
+  "hu": "Mosógép: jótállási jegy"
+ },
+ "vt.v2": {
+  "en": "Compulsory insurance",
+  "hu": "Kötelező biztosítás"
+ },
+ "vt.v3": {
+  "en": "Mobile contract",
+  "hu": "Mobilszerződés"
+ },
+ "vt.v4": {
+  "en": "Lease agreement",
+  "hu": "Lakásbérleti szerződés"
+ },
+ "vt.v5": {
+  "en": "Gas bill: November",
+  "hu": "Gázszámla: november"
+ },
+ "vt.v6": {
+  "en": "Travel insurance",
+  "hu": "Utazási biztosítás"
+ },
+ "wd.cs": {
+  "en": "Thu",
+  "hu": "Cs"
+ },
+ "wd.h": {
+  "en": "Mon",
+  "hu": "H"
+ },
+ "wd.k": {
+  "en": "Tue",
+  "hu": "K"
+ },
+ "wd.p": {
+  "en": "Fri",
+  "hu": "P"
+ },
+ "wd.sz": {
+  "en": "Wed",
+  "hu": "Sze"
+ },
+ "wd.szo": {
+  "en": "Sat",
+  "hu": "Szo"
+ },
+ "wd.v": {
+  "en": "Sun",
+  "hu": "Vas"
+ },
+ "who.member": {
+  "en": "Member",
+  "hu": "Tag"
+ },
+ "err.generic": {
+  "hu": "Valami hiba történt. Próbáld újra.",
+  "en": "Something went wrong. Try again."
+ },
+ "err.email": {
+  "hu": "A belépés e-mailben még nem elérhető. Az üzemeltetőnek be kell állítania a levélküldést.",
+  "en": "Email sign-in is not available yet. The operator still needs to configure sending mail."
+ },
+ "err.age": {
+  "hu": "A fiók létrehozásához igazold, hogy elmúltál 18 éves.",
+  "en": "To create an account, confirm that you are 18 or over."
+ },
+ "err.code": {
+  "hu": "A kód hibás, lejárt, vagy már felhasználták.",
+  "en": "That code is wrong, expired, or already used."
+ },
+ "err.offline": {
+  "hu": "Nincs kapcsolat a szerverrel.",
+  "en": "Cannot reach the server."
+ },
+ "err.cap": {
+  "hu": "Elérted a havi használati plafont. A keret jogi átvizsgálásra vár.",
+  "en": "You have reached the monthly usage cap. The limit is pending legal review."
+ },
+ "err.readonly": {
+  "hu": "A tagságod lejárt: most csak olvasni és exportálni tudsz.",
+  "en": "Your membership has ended: you can view and export, and nothing more."
+ },
+ "err.locked": {
+  "hu": "Ehhez aktív tagság kell.",
+  "en": "This needs an active membership."
+ },
+ "err.turnstile": {
+  "hu": "A robotok elleni ellenőrzés nem sikerült.",
+  "en": "The bot check did not succeed."
+ },
+ "err.demo": {
+  "hu": "Mára felhasználtad az ingyenes próbát.",
+  "en": "You have used today's free explanation."
+ },
+ "dm.example": {
+  "hu": "Példaeredmény, nem a te leveled. A valódi magyarázat a beillesztett szövegből készül.",
+  "en": "Example result, not your letter. A real explanation is made from the text you paste."
+ },
+ "sample.banner": {
+  "hu": "Minta, nem valós adat.",
+  "en": "Sample, not real data."
+ },
+ "fwd.off": {
+  "hu": "A továbbítás még nincs bekapcsolva.",
+  "en": "Forwarding is not switched on yet."
+ },
+ "ai.first": {
+  "hu": "Az ÜgyPilot mesterséges intelligenciát használ. Az eredmény jelölve lesz, és semmit nem küldünk el helyetted.",
+  "en": "ÜgyPilot uses artificial intelligence. Results are labelled, and nothing is sent for you."
+ }
+}
